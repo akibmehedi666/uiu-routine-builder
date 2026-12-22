@@ -216,3 +216,66 @@ describe('Spring 2027 Prerequisite Relations & Credits', () => {
     });
   });
 });
+
+describe('Fall 2026 Historical Supplement: CSE 4891 (Data Mining)', () => {
+  it('contains CSE 4891 with Fall 2026 historical metadata and major-specific prerequisites', () => {
+    const dm = courses.find((c) => c.code === 'CSE 4891');
+    expect(dm).toBeDefined();
+    expect(dm?.title).toBe('Data Mining');
+    expect(dm?.credits).toBe(3);
+    expect(dm?.categories).toEqual(['Elective']);
+    expect(dm?.majors).toEqual(['AI and Data Science', 'Business System Engineering']);
+    expect(dm?.prerequisitesByMajor).toEqual([
+      { major: 'AI and Data Science', courses: ['CSE 4889'] },
+      { major: 'Business System Engineering', courses: ['CSE 3811'] },
+    ]);
+    expect(dm?.examDay).toBe(7);
+    expect(dm?.examSlot).toBe('T1');
+    expect(dm?.isHistoricalFallback).toBe(true);
+    expect(dm?.examScheduleConfirmed).toBe(false);
+    expect(coursesDataset.counts.offeringDeduplicatedCourses).toBe(73);
+  });
+
+  it('is searchable and filterable by code, title, category, and both majors', () => {
+    expect(searchSpring27Courses(courses, 'Data Mining')[0].course.code).toBe('CSE 4891');
+    expect(searchSpring27Courses(courses, 'CSE 4891')[0].course.code).toBe('CSE 4891');
+
+    const aiMatches = filterSpring27Courses(courses, { major: 'AI and Data Science' }).map(
+      (r) => r.course.code
+    );
+    expect(aiMatches).toContain('CSE 4891');
+
+    const bizMatches = filterSpring27Courses(courses, {
+      major: 'Business System Engineering',
+    }).map((r) => r.course.code);
+    expect(bizMatches).toContain('CSE 4891');
+  });
+
+  it('treats exam collisions involving CSE 4891 as potential clashes rather than confirmed clashes', () => {
+    const dm = courses.find((c) => c.code === 'CSE 4891')!;
+    const web = courses.find((c) => c.code === 'CSE 4165')!; // Confirmed Day 7 T1
+    const eng1 = courses.find((c) => c.code === 'ENG 1011')!; // Confirmed Day 1 T1
+
+    const clashRes = detectPreAdvisingClashes([dm, web], 'mid');
+    expect(clashRes.status).toBe('potential-clash');
+    expect(clashRes.actualClashes).toHaveLength(0);
+    expect(clashRes.potentialClashes).toHaveLength(1);
+    expect(clashRes.potentialClashes[0].day).toBe(7);
+    expect(clashRes.potentialClashes[0].slot).toBe('T1');
+    expect(clashRes.potentialClashingCodes.has('CSE 4891')).toBe(true);
+    expect(clashRes.isGuaranteedClashFree).toBe(false);
+
+    const nonClashRes = detectPreAdvisingClashes([dm, eng1], 'final');
+    expect(nonClashRes.status).toBe('clear');
+    expect(nonClashRes.actualClashes).toHaveLength(0);
+    expect(nonClashRes.potentialClashes).toHaveLength(0);
+    expect(nonClashRes.unconfirmedExamCourses.map((c) => c.code)).toEqual(['CSE 4891']);
+    expect(nonClashRes.isGuaranteedClashFree).toBe(false);
+  });
+
+  it('links CSE 4889 and CSE 3811 as directly unlocking CSE 4891', () => {
+    const relations = buildPrerequisiteRelations(courses);
+    expect(relations.get('CSE 4889')?.directDependents.map((d) => d.code)).toContain('CSE 4891');
+    expect(relations.get('CSE 3811')?.directDependents.map((d) => d.code)).toContain('CSE 4891');
+  });
+});

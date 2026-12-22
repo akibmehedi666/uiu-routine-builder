@@ -108,8 +108,10 @@ export function CoursePlannerTab({
     });
     if (!query.trim()) {
       return [...res].sort((a, b) => {
-        if (a.course.inOfferingPdf !== b.course.inOfferingPdf) {
-          return a.course.inOfferingPdf ? -1 : 1;
+        const aInMain = a.course.inOfferingPdf || Boolean(a.course.isHistoricalFallback);
+        const bInMain = b.course.inOfferingPdf || Boolean(b.course.isHistoricalFallback);
+        if (aInMain !== bInMain) {
+          return aInMain ? -1 : 1;
         }
         return compareCourseCodes(a.course.code, b.course.code);
       });
@@ -142,6 +144,14 @@ export function CoursePlannerTab({
     }
     return map;
   }, [clashResult.actualClashes]);
+
+  const dayHasPotentialClash = useMemo(() => {
+    const map = new Set<number>();
+    for (const pair of clashResult.potentialClashes) {
+      map.add(pair.day);
+    }
+    return map;
+  }, [clashResult.potentialClashes]);
 
   const handleCopy = async () => {
     const text = formatPreAdvisingCopyText(selectedCourses, clashResult, useFridaySchedule);
@@ -359,13 +369,17 @@ export function CoursePlannerTab({
 
                       <div className="flex flex-wrap items-center gap-1.5 mt-1.5 text-xs text-text-muted tabular-nums">
                         <span>{formatCourseExamLabel(course, examType, useFridaySchedule)}</span>
-                        {!course.inOfferingPdf && (
+                        {course.isHistoricalFallback ? (
+                          <span className="px-1.5 py-0.5 rounded-chip bg-amber-50 border border-amber-200 text-[11px] font-semibold text-amber-800">
+                            Not officially offered yet — based on Fall 2026 data
+                          </span>
+                        ) : !course.inOfferingPdf ? (
                           <span className="px-1.5 py-0.5 rounded bg-surface border border-app-border text-[11px] text-text-secondary">
                             {course.programs.includes('BSCSE')
                               ? 'Not in Offering PDF'
                               : 'BSDS Exam Only · No prereq data'}
                           </span>
-                        )}
+                        ) : null}
                       </div>
                     </div>
 
@@ -460,14 +474,15 @@ export function CoursePlannerTab({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {selectedCourses.map((course) => {
                 const isClashing = clashResult.clashingCodes.has(course.code);
-                const isSameDay = !isClashing && clashResult.sameDayCodes.has(course.code);
+                const isPotentialClash = !isClashing && clashResult.potentialClashingCodes.has(course.code);
+                const isSameDay = !isClashing && !isPotentialClash && clashResult.sameDayCodes.has(course.code);
                 return (
                   <div
                     key={course.code}
                     className={`p-3 rounded-card border space-y-2 ${
                       isClashing
                         ? 'bg-red-50/70 border-red-300'
-                        : isSameDay
+                        : isPotentialClash || isSameDay
                           ? 'bg-amber-50/70 border-amber-300'
                           : 'bg-page border-app-border'
                     }`}
@@ -509,10 +524,38 @@ export function CoursePlannerTab({
 
                     {/* Prerequisite & Discrepancy Flags */}
                     <div className="pt-1.5 border-t border-app-border/70 text-xs space-y-1">
+                      {course.isHistoricalFallback && (
+                        <p className="inline-block px-1.5 py-0.5 rounded-chip bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">
+                          Not officially offered yet — based on Fall 2026 data
+                        </p>
+                      )}
                       {course.prerequisiteCoverage === 'unavailable' ? (
                         <p className="text-text-muted">
                           Prerequisites: Unavailable (not covered in BSCSE Offering PDF)
                         </p>
+                      ) : course.prerequisitesByMajor && course.prerequisitesByMajor.length > 0 ? (
+                        <div className="space-y-1">
+                          {course.prerequisitesByMajor.map((entry) => (
+                            <div key={entry.major} className="flex flex-wrap items-center gap-1">
+                              <span className="text-text-muted">{entry.major}:</span>
+                              {entry.courses.map((prereq) => (
+                                <button
+                                  key={prereq}
+                                  type="button"
+                                  onClick={() => onSelectCourseForPrereqs?.(prereq)}
+                                  className="px-1.5 py-0.5 rounded bg-surface border border-app-border hover:border-orange-300 text-text-primary text-[11px] font-semibold"
+                                >
+                                  {prereq}
+                                </button>
+                              ))}
+                            </div>
+                          ))}
+                          {course.isHistoricalFallback && (
+                            <p className="text-[11px] text-amber-800 font-medium">
+                              Historical prerequisites (based on Fall 2026 data)
+                            </p>
+                          )}
+                        </div>
                       ) : course.minCredits !== null ? (
                         <p className="text-text-secondary font-medium tabular-nums">
                           Prereq: Minimum {course.minCredits} completed credits
@@ -624,6 +667,31 @@ export function CoursePlannerTab({
             </div>
           )}
 
+          {clashResult.potentialClashes.length > 0 && (
+            <div
+              role="status"
+              className="p-3.5 rounded-lg bg-amber-50 border border-amber-300 text-amber-900 space-y-1.5"
+            >
+              <div className="flex items-center gap-2 font-bold text-sm">
+                <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+                <span>
+                  {clashResult.potentialClashes.length} Potential{' '}
+                  {examType === 'mid' ? 'Mid' : 'Final'} Exam Clash
+                  {clashResult.potentialClashes.length === 1 ? '' : 'es'} (Unconfirmed Slot)
+                </span>
+              </div>
+              <ul className="text-xs space-y-1 pl-6 list-disc">
+                {clashResult.potentialClashes.map((pair) => (
+                  <li key={`pot-${pair.a.code}-${pair.b.code}-${pair.day}-${pair.slot}`}>
+                    <strong>{pair.a.code}</strong> and <strong>{pair.b.code}</strong> both map to{' '}
+                    <strong>Day {pair.day}</strong> ({pair.slot}:{' '}
+                    {SLOT_TIMES[useFridaySchedule ? 'friday' : 'regular'][pair.slot].timeRange}) — exam timing includes historical Fall 2026 data not officially confirmed for Spring 2027.
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {clashResult.status === 'same-day' && (
             <div
               role="status"
@@ -659,17 +727,30 @@ export function CoursePlannerTab({
               </div>
               {!clashResult.isGuaranteedClashFree && (
                 <p className="text-xs text-emerald-800 pl-6">
-                  Note: One or more selected courses have unknown exam slots below, so this schedule cannot be treated as guaranteed clash-free.
+                  Note: One or more selected courses have unknown or unconfirmed historical exam slots below, so this schedule cannot be treated as guaranteed clash-free.
                 </p>
               )}
             </div>
           )}
 
-          {/* Separate Unknown / Excluded Exam Disclosures */}
+          {/* Separate Unknown / Unconfirmed / Excluded Exam Disclosures */}
           {(clashResult.unknownExamCourses.length > 0 ||
+            clashResult.unconfirmedExamCourses.length > 0 ||
             clashResult.finalOnlyExcluded.length > 0 ||
             clashResult.noExamCourses.length > 0) && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {clashResult.unconfirmedExamCourses.length > 0 && (
+                <div className="p-3 rounded-card bg-amber-50/70 border border-amber-200 text-xs space-y-1">
+                  <p className="font-semibold text-amber-900 flex items-center gap-1.5">
+                    <HelpCircle className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                    Unconfirmed Historical Exam Slot (Not Officially Offered Yet)
+                  </p>
+                  <p className="text-amber-800">
+                    {clashResult.unconfirmedExamCourses.map((c) => c.code).join(', ')} — based on Fall 2026 schedule; overlaps are treated as potential clashes only.
+                  </p>
+                </div>
+              )}
+
               {clashResult.unknownExamCourses.length > 0 && (
                 <div className="p-3 rounded-lg bg-amber-50/70 border border-amber-200 text-xs space-y-1">
                   <p className="font-bold text-amber-900 flex items-center gap-1.5">
@@ -726,14 +807,15 @@ export function CoursePlannerTab({
                     </th>
                     {SPRING27_DAYS.map((day) => {
                       const hasClash = dayHasActualClash.has(day);
-                      const hasSameDay = !hasClash && dayHasSameDayWarning.has(day);
+                      const hasPotential = !hasClash && dayHasPotentialClash.has(day);
+                      const hasSameDay = !hasClash && !hasPotential && dayHasSameDayWarning.has(day);
                       return (
                         <th
                           key={day}
                           className={`p-2.5 text-xs font-semibold text-center border-l border-app-border tabular-nums ${
                             hasClash
                               ? 'bg-red-50 text-red-800'
-                              : hasSameDay
+                              : hasPotential || hasSameDay
                                 ? 'bg-amber-50 text-amber-800'
                                 : 'text-text-primary'
                           }`}
@@ -741,6 +823,11 @@ export function CoursePlannerTab({
                           <div>Day {day}</div>
                           {hasClash && (
                             <div className="text-[11px] font-semibold text-red-600">Clash</div>
+                          )}
+                          {hasPotential && (
+                            <div className="text-[11px] font-semibold text-amber-700">
+                              Potential clash
+                            </div>
                           )}
                           {hasSameDay && (
                             <div className="text-[11px] font-semibold text-amber-700">
@@ -771,12 +858,20 @@ export function CoursePlannerTab({
                         </td>
                         {SPRING27_DAYS.map((day) => {
                           const cellCourses = timetableMatrix[day][slot];
-                          const isCellClash = cellCourses.length >= 2;
+                          const confirmedCount = cellCourses.filter(
+                            (c) => c.examScheduleConfirmed !== false
+                          ).length;
+                          const isConfirmedCellClash = cellCourses.length >= 2 && confirmedCount === cellCourses.length;
+                          const isPotentialCellClash = cellCourses.length >= 2 && !isConfirmedCellClash;
                           return (
                             <td
                               key={`${day}-${slot}`}
                               className={`p-2 border-l border-app-border align-top min-w-[92px] ${
-                                isCellClash ? 'bg-red-50/80' : 'bg-surface'
+                                isConfirmedCellClash
+                                  ? 'bg-red-50/80'
+                                  : isPotentialCellClash
+                                    ? 'bg-amber-50/80'
+                                    : 'bg-surface'
                               }`}
                             >
                               {cellCourses.length === 0 ? (
@@ -789,9 +884,11 @@ export function CoursePlannerTab({
                                     <div
                                       key={c.code}
                                       className={`px-2 py-1.5 rounded-btn border text-[11px] ${
-                                        isCellClash
+                                        isConfirmedCellClash
                                           ? 'bg-red-100 border-red-300 text-red-900'
-                                          : 'bg-orange-50 border-orange-200 text-orange-900'
+                                          : isPotentialCellClash || c.examScheduleConfirmed === false
+                                            ? 'bg-amber-50 border-amber-300 border-dashed text-amber-900'
+                                            : 'bg-orange-50 border-orange-200 text-orange-900'
                                       }`}
                                     >
                                       <div className="font-semibold leading-tight">
@@ -800,6 +897,11 @@ export function CoursePlannerTab({
                                       <div className="text-[11px] leading-tight line-clamp-2 opacity-90">
                                         {c.title}
                                       </div>
+                                      {c.examScheduleConfirmed === false && (
+                                        <div className="text-[11px] leading-tight font-medium text-amber-800 mt-0.5">
+                                          Fall 2026 (unconfirmed)
+                                        </div>
+                                      )}
                                     </div>
                                   ))}
                                 </div>

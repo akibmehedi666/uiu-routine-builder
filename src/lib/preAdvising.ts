@@ -15,6 +15,11 @@ export interface Spring27Appearance {
   trimesters: number[];
 }
 
+export interface Spring27MajorPrerequisite {
+  major: string;
+  courses: string[];
+}
+
 export interface Spring27Course {
   code: string;
   aliases: string[];
@@ -25,6 +30,7 @@ export interface Spring27Course {
   categories: string[];
   majors: string[];
   prerequisiteCourses: string[];
+  prerequisitesByMajor?: Spring27MajorPrerequisite[];
   minCredits: number | null;
   prerequisiteRaw: string;
   isLab: boolean;
@@ -40,6 +46,9 @@ export interface Spring27Course {
   examDay: number | null;
   examSlot: Spring27ExamSlot | null;
   examApplicability: Spring27ExamApplicability;
+  isHistoricalFallback?: boolean;
+  historicalSource?: string;
+  examScheduleConfirmed?: boolean;
   discrepancies: string[];
   appearances: Spring27Appearance[];
 }
@@ -137,14 +146,17 @@ export interface ClashDetectionResult {
   finalOnlyExcluded: Spring27Course[];
   noExamCourses: Spring27Course[];
   unknownExamCourses: Spring27Course[];
+  unconfirmedExamCourses: Spring27Course[];
   actualClashes: ExamClashPair[];
+  potentialClashes: ExamClashPair[];
   sameDayPairs: SameDayExamPair[];
   clashingCodes: Set<string>;
+  potentialClashingCodes: Set<string>;
   sameDayCodes: Set<string>;
-  /** True only when there are zero clashes AND zero unknown-exam selected courses. */
+  /** True only when there are zero confirmed/potential clashes AND zero unknown/unconfirmed selected courses. */
   isGuaranteedClashFree: boolean;
   /** High-level banner status */
-  status: 'empty' | 'clash' | 'same-day' | 'clear';
+  status: 'empty' | 'clash' | 'potential-clash' | 'same-day' | 'clear';
 }
 
 export interface CourseMatchResult {
@@ -377,6 +389,7 @@ export function detectPreAdvisingClashes(
   const finalOnlyExcluded: Spring27Course[] = [];
   const noExamCourses: Spring27Course[] = [];
   const unknownExamCourses: Spring27Course[] = [];
+  const unconfirmedExamCourses: Spring27Course[] = [];
 
   for (const course of uniqueCourses) {
     if (course.examApplicability === 'na') {
@@ -398,12 +411,18 @@ export function detectPreAdvisingClashes(
       continue;
     }
 
+    if (course.examScheduleConfirmed === false) {
+      unconfirmedExamCourses.push(course);
+    }
+
     scheduledCourses.push(course);
   }
 
   const actualClashes: ExamClashPair[] = [];
+  const potentialClashes: ExamClashPair[] = [];
   const sameDayPairs: SameDayExamPair[] = [];
   const clashingCodes = new Set<string>();
+  const potentialClashingCodes = new Set<string>();
   const sameDayCodes = new Set<string>();
 
   for (let i = 0; i < scheduledCourses.length; i++) {
@@ -415,9 +434,17 @@ export function detectPreAdvisingClashes(
       }
       if (a.examDay === b.examDay) {
         if (a.examSlot === b.examSlot) {
-          actualClashes.push({ a, b, day: a.examDay, slot: a.examSlot });
-          clashingCodes.add(a.code);
-          clashingCodes.add(b.code);
+          const isUnconfirmed =
+            a.examScheduleConfirmed === false || b.examScheduleConfirmed === false;
+          if (isUnconfirmed) {
+            potentialClashes.push({ a, b, day: a.examDay, slot: a.examSlot });
+            potentialClashingCodes.add(a.code);
+            potentialClashingCodes.add(b.code);
+          } else {
+            actualClashes.push({ a, b, day: a.examDay, slot: a.examSlot });
+            clashingCodes.add(a.code);
+            clashingCodes.add(b.code);
+          }
         } else {
           sameDayPairs.push({ a, b, day: a.examDay, slots: [a.examSlot, b.examSlot] });
           sameDayCodes.add(a.code);
@@ -432,12 +459,19 @@ export function detectPreAdvisingClashes(
     return x.slot.localeCompare(y.slot);
   });
 
+  potentialClashes.sort((x, y) => {
+    if (x.day !== y.day) return x.day - y.day;
+    return x.slot.localeCompare(y.slot);
+  });
+
   sameDayPairs.sort((x, y) => x.day - y.day);
 
   let status: ClashDetectionResult['status'] = 'empty';
   if (uniqueCourses.length > 0) {
     if (actualClashes.length > 0) {
       status = 'clash';
+    } else if (potentialClashes.length > 0) {
+      status = 'potential-clash';
     } else if (sameDayPairs.length > 0) {
       status = 'same-day';
     } else {
@@ -451,14 +485,19 @@ export function detectPreAdvisingClashes(
     finalOnlyExcluded,
     noExamCourses,
     unknownExamCourses,
+    unconfirmedExamCourses,
     actualClashes,
+    potentialClashes,
     sameDayPairs,
     clashingCodes,
+    potentialClashingCodes,
     sameDayCodes,
     isGuaranteedClashFree:
       uniqueCourses.length > 0 &&
       actualClashes.length === 0 &&
-      unknownExamCourses.length === 0,
+      potentialClashes.length === 0 &&
+      unknownExamCourses.length === 0 &&
+      unconfirmedExamCourses.length === 0,
     status,
   };
 }
@@ -570,6 +609,9 @@ export function formatCourseExamLabel(
     return 'Exam schedule unknown';
   }
   const slotInfo = SLOT_TIMES[useFridaySchedule ? 'friday' : 'regular'][course.examSlot];
+  if (course.examScheduleConfirmed === false) {
+    return `Day ${course.examDay} · ${course.examSlot} (${slotInfo.timeRange}) · Fall 2026 unconfirmed`;
+  }
   return `Day ${course.examDay} · ${course.examSlot} (${slotInfo.timeRange})`;
 }
 
@@ -607,16 +649,25 @@ export function formatPreAdvisingCopyText(
     for (const pair of clashResult.actualClashes) {
       lines.push(`  ! ${pair.a.code} & ${pair.b.code} — Day ${pair.day} ${pair.slot}`);
     }
-  } else if (clashResult.unknownExamCourses.length > 0) {
-    lines.push(
-      `No clashes detected among known slots, but ${clashResult.unknownExamCourses.length} course(s) have unknown exam timing (not guaranteed clash-free).`
-    );
-  } else if (clashResult.sameDayPairs.length > 0) {
-    lines.push(
-      `No overlapping clashes (${clashResult.sameDayPairs.length} same-day non-overlapping pair(s)).`
-    );
-  } else if (selectedCourses.length > 0) {
-    lines.push('No exam clashes detected among scheduled courses.');
+  }
+  if (clashResult.potentialClashes.length > 0) {
+    lines.push(`POTENTIAL CLASHES — UNCONFIRMED HISTORICAL EXAM SLOT (${clashResult.potentialClashes.length}):`);
+    for (const pair of clashResult.potentialClashes) {
+      lines.push(`  ? ${pair.a.code} & ${pair.b.code} — Day ${pair.day} ${pair.slot} (unconfirmed)`);
+    }
+  }
+  if (clashResult.actualClashes.length === 0 && clashResult.potentialClashes.length === 0) {
+    if (clashResult.unknownExamCourses.length > 0 || clashResult.unconfirmedExamCourses.length > 0) {
+      lines.push(
+        `No clashes detected among confirmed slots, but incomplete/unconfirmed exam timings remain (not guaranteed clash-free).`
+      );
+    } else if (clashResult.sameDayPairs.length > 0) {
+      lines.push(
+        `No overlapping clashes (${clashResult.sameDayPairs.length} same-day non-overlapping pair(s)).`
+      );
+    } else if (selectedCourses.length > 0) {
+      lines.push('No exam clashes detected among scheduled courses.');
+    }
   }
 
   return lines.join('\n');

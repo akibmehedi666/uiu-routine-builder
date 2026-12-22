@@ -14,7 +14,8 @@
     "offeringDeduplicatedCourses": 73,
     "templateOnlyBscseCourses": 3,
     "bsdsExamOnlyCourses": 27,
-    "totalCatalogEntries": 103
+    "historicalSupplementCourses": 1,
+    "totalCatalogEntries": 104
   },
   "placeholderSlots": [
     {
@@ -4664,6 +4665,88 @@
         "bsds-offering-and-prereqs-not-in-source-pdf"
       ],
       "appearances": []
+    },
+    {
+      "code": "CSE 4891",
+      "aliases": [],
+      "title": "Data Mining",
+      "credits": 3,
+      "recommendedTrimester": 10,
+      "offeredTrimesters": [
+        10,
+        11,
+        12
+      ],
+      "categories": [
+        "Elective"
+      ],
+      "majors": [
+        "AI and Data Science",
+        "Business System Engineering"
+      ],
+      "prerequisiteCourses": [
+        "CSE 4889",
+        "CSE 3811"
+      ],
+      "prerequisitesByMajor": [
+        {
+          "major": "AI and Data Science",
+          "courses": [
+            "CSE 4889"
+          ]
+        },
+        {
+          "major": "Business System Engineering",
+          "courses": [
+            "CSE 3811"
+          ]
+        }
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 4889 (AI and Data Science); CSE 3811 (Business System Engineering) [Fall 2026 historical]",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": false,
+      "inExamTemplate": false,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": 7,
+      "examSlot": "T1",
+      "examApplicability": "mid-and-final",
+      "isHistoricalFallback": true,
+      "historicalSource": "Fall 2026 course offering PDF (pages 4-5)",
+      "examScheduleConfirmed": false,
+      "discrepancies": [
+        "not-officially-offered-spring27-fall26-historical-data"
+      ],
+      "appearances": [
+        {
+          "group": "Elective (Fall 2026 historical)",
+          "category": "Elective",
+          "major": "AI and Data Science",
+          "trimesters": [
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "group": "Elective (Fall 2026 historical)",
+          "category": "Elective",
+          "major": "Business System Engineering",
+          "trimesters": [
+            10,
+            11,
+            12
+          ]
+        }
+      ]
     }
   ]
 }

@@ -219,6 +219,9 @@ export default function PreAdvisingPage() {
             allCourses={allCourses}
             relations={prerequisiteRelations}
             focusedCode={focusedPrereqCode}
+            selectedCodes={selectedCodes}
+            onAddCourse={handleAddCourse}
+            onRemoveCourse={handleRemoveCourse}
           />
         )}
       </main>

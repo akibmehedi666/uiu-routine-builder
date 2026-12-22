@@ -17,8 +17,15 @@ interface CourseOfferingsTabProps {
   onRemoveCourse: (code: string) => void;
 }
 
-function renderApplicabilityBadge(app: Spring27ExamApplicability) {
-  switch (app) {
+function renderApplicabilityBadge(course: Spring27Course) {
+  if (course.examScheduleConfirmed === false) {
+    return (
+      <span className="px-2 py-0.5 rounded-chip bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold whitespace-nowrap">
+        Historical (unconfirmed)
+      </span>
+    );
+  }
+  switch (course.examApplicability) {
     case 'mid-and-final':
       return (
         <span className="px-2 py-0.5 rounded-chip bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-semibold whitespace-nowrap">
@@ -288,6 +295,11 @@ export function CourseOfferingsTab({
 
                     <td className="py-3 px-3.5 align-top min-w-[180px]">
                       <div className="font-medium text-text-primary">{course.title}</div>
+                      {course.isHistoricalFallback && (
+                        <span className="inline-block mt-1 px-1.5 py-0.5 rounded-chip bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">
+                          Not officially offered yet — based on Fall 2026 data
+                        </span>
+                      )}
                       {course.isRecommendedGed && (
                         <span className="inline-block mt-1 px-1.5 py-0.5 rounded-chip bg-orange-50 border border-orange-200 text-orange-600 text-[11px] font-semibold">
                           CSE Recommended GED
@@ -335,6 +347,22 @@ export function CourseOfferingsTab({
                         <span className="text-xs text-text-muted">
                           Unavailable (no offering PDF coverage)
                         </span>
+                      ) : course.prerequisitesByMajor && course.prerequisitesByMajor.length > 0 ? (
+                        <div className="space-y-1">
+                          {course.prerequisitesByMajor.map((entry) => (
+                            <div key={entry.major} className="text-xs">
+                              <span className="text-text-muted">{entry.major}: </span>
+                              <span className="font-medium text-text-primary">
+                                {entry.courses.join(', ')}
+                              </span>
+                            </div>
+                          ))}
+                          {course.isHistoricalFallback && (
+                            <div className="text-[11px] text-amber-800 font-medium">
+                              Historical prerequisites (Fall 2026)
+                            </div>
+                          )}
+                        </div>
                       ) : course.minCredits !== null ? (
                         <span className="font-medium text-text-primary tabular-nums">
                           Min {course.minCredits} credits
@@ -364,7 +392,7 @@ export function CourseOfferingsTab({
                     </td>
 
                     <td className="py-3 px-3.5 align-top">
-                      {renderApplicabilityBadge(course.examApplicability)}
+                      {renderApplicabilityBadge(course)}
                     </td>
 
                     <td className="py-3 px-3.5 align-top text-right">
