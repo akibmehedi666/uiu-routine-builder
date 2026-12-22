@@ -120,7 +120,7 @@ export function CourseOfferingsTab({
     <section className="rounded-card bg-surface border border-app-border shadow-2xs p-4 sm:p-5 space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
-          <h2 className="text-lg font-bold text-text-primary">
+          <h2 className="text-lg font-semibold text-text-primary tracking-tight">
             Spring 2027 Course Offerings
           </h2>
           <p className="text-xs text-text-muted">
@@ -234,28 +234,28 @@ export function CourseOfferingsTab({
         </div>
       </div>
 
-      <p className="text-xs text-text-muted">
-        Showing <strong className="text-text-primary">{rows.length}</strong> deduplicated course entries
+      <p className="text-xs text-text-muted tabular-nums">
+        Showing <strong className="font-semibold text-text-primary">{rows.length}</strong> deduplicated course entries
       </p>
 
-      {/* Offerings Table */}
-      <div className="overflow-x-auto border border-app-border rounded-lg">
-        <table className="w-full min-w-[920px] border-collapse text-left text-xs">
+      {/* Offerings Table (matches /exams List View typography) */}
+      <div className="overflow-x-auto border border-app-border rounded-card">
+        <table className="w-full min-w-[920px] border-collapse text-left text-sm">
           <thead>
-            <tr className="bg-subtle border-b border-app-border text-text-secondary font-bold">
-              <th className="p-3">Course Code</th>
-              <th className="p-3">Title</th>
-              <th className="p-3">Cr</th>
-              <th className="p-3">Trimester</th>
-              <th className="p-3">Category / Major</th>
-              <th className="p-3">Prerequisites</th>
-              <th className="p-3">Exam Day</th>
-              <th className="p-3">Exam Slot</th>
-              <th className="p-3">Applicability</th>
-              <th className="p-3 text-right">Planner</th>
+            <tr className="bg-subtle border-b border-app-border text-xs uppercase tracking-wider text-text-muted">
+              <th className="py-3 px-3.5 font-semibold whitespace-nowrap">Course Code</th>
+              <th className="py-3 px-3.5 font-semibold">Title</th>
+              <th className="py-3 px-3.5 font-semibold whitespace-nowrap">Cr</th>
+              <th className="py-3 px-3.5 font-semibold whitespace-nowrap">Trimester</th>
+              <th className="py-3 px-3.5 font-semibold whitespace-nowrap">Category / Major</th>
+              <th className="py-3 px-3.5 font-semibold whitespace-nowrap">Prerequisites</th>
+              <th className="py-3 px-3.5 font-semibold whitespace-nowrap">Exam Day</th>
+              <th className="py-3 px-3.5 font-semibold whitespace-nowrap">Exam Slot</th>
+              <th className="py-3 px-3.5 font-semibold whitespace-nowrap">Applicability</th>
+              <th className="py-3 px-3.5 font-semibold text-right whitespace-nowrap">Planner</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody className="divide-y divide-app-border text-[13px]">
             {rows.length === 0 ? (
               <tr>
                 <td colSpan={10} className="p-8 text-center text-text-muted text-sm">
@@ -268,16 +268,16 @@ export function CourseOfferingsTab({
                 return (
                   <tr
                     key={course.code}
-                    className={`border-b last:border-b-0 border-app-border hover:bg-page/70 ${
+                    className={`hover:bg-subtle/50 transition-colors ${
                       isSelected ? 'bg-orange-50/40' : ''
                     }`}
                   >
-                    <td className="p-3 align-top whitespace-nowrap">
-                      <div className="font-bold font-mono text-text-primary">
+                    <td className="py-3 px-3.5 align-top whitespace-nowrap">
+                      <div className="font-semibold text-text-primary">
                         {course.code}
                       </div>
                       {course.aliases.length > 0 && (
-                        <div className="text-[11px] text-text-muted font-mono">
+                        <div className="text-xs text-text-muted">
                           Alias: {course.aliases.join(', ')}
                         </div>
                       )}
@@ -286,25 +286,25 @@ export function CourseOfferingsTab({
                       </div>
                     </td>
 
-                    <td className="p-3 align-top min-w-[180px]">
-                      <div className="font-semibold text-text-primary">{course.title}</div>
+                    <td className="py-3 px-3.5 align-top min-w-[180px]">
+                      <div className="font-medium text-text-primary">{course.title}</div>
                       {course.isRecommendedGed && (
-                        <span className="inline-block mt-1 px-1.5 py-0.5 rounded bg-orange-50 border border-orange-200 text-orange-700 text-[11px] font-medium">
+                        <span className="inline-block mt-1 px-1.5 py-0.5 rounded-chip bg-orange-50 border border-orange-200 text-orange-600 text-[11px] font-semibold">
                           CSE Recommended GED
                         </span>
                       )}
                       {course.alternativeTrimester && (
-                        <span className="inline-block mt-1 px-1.5 py-0.5 rounded bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-medium">
+                        <span className="inline-block mt-1 px-1.5 py-0.5 rounded-chip bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">
                           Alternative Trimester note
                         </span>
                       )}
                     </td>
 
-                    <td className="p-3 align-top whitespace-nowrap font-medium text-text-primary">
+                    <td className="py-3 px-3.5 align-top whitespace-nowrap font-medium text-text-primary tabular-nums">
                       {course.credits !== null ? course.credits : '—'}
                     </td>
 
-                    <td className="p-3 align-top whitespace-nowrap text-text-secondary">
+                    <td className="py-3 px-3.5 align-top whitespace-nowrap text-text-secondary tabular-nums">
                       {course.offeredTrimesters.length === 0
                         ? '—'
                         : course.offeredTrimesters.length === 1
@@ -312,7 +312,7 @@ export function CourseOfferingsTab({
                           : `Trim ${course.offeredTrimesters[0]}–${course.offeredTrimesters[course.offeredTrimesters.length - 1]}`}
                     </td>
 
-                    <td className="p-3 align-top min-w-[160px] space-y-1">
+                    <td className="py-3 px-3.5 align-top min-w-[160px] space-y-1">
                       <div className="flex flex-wrap gap-1">
                         {course.categories.map((cat) => (
                           <span
@@ -324,24 +324,24 @@ export function CourseOfferingsTab({
                         ))}
                       </div>
                       {course.majors.length > 0 && (
-                        <div className="text-[11px] text-text-muted leading-snug">
+                        <div className="text-xs text-text-muted leading-snug">
                           {course.majors.join(' · ')}
                         </div>
                       )}
                     </td>
 
-                    <td className="p-3 align-top min-w-[150px]">
+                    <td className="py-3 px-3.5 align-top min-w-[150px]">
                       {course.prerequisiteCoverage === 'unavailable' ? (
-                        <span className="text-[11px] text-text-muted">
+                        <span className="text-xs text-text-muted">
                           Unavailable (no offering PDF coverage)
                         </span>
                       ) : course.minCredits !== null ? (
-                        <span className="font-medium text-text-primary">
+                        <span className="font-medium text-text-primary tabular-nums">
                           Min {course.minCredits} credits
                         </span>
                       ) : course.prerequisiteCourses.length > 0 ? (
                         <div className="space-y-0.5">
-                          <span className="font-mono text-text-primary">
+                          <span className="font-medium text-text-primary">
                             {course.prerequisiteCourses.join(', ')}
                           </span>
                           {course.discrepancies.includes('self-prerequisite-in-pdf') && (
@@ -355,19 +355,19 @@ export function CourseOfferingsTab({
                       )}
                     </td>
 
-                    <td className="p-3 align-top whitespace-nowrap font-medium text-text-primary">
+                    <td className="py-3 px-3.5 align-top whitespace-nowrap font-medium text-text-primary tabular-nums">
                       {course.examDay ? `Day ${course.examDay}` : course.examApplicability === 'na' ? 'N/A' : '—'}
                     </td>
 
-                    <td className="p-3 align-top whitespace-nowrap font-mono text-text-primary">
+                    <td className="py-3 px-3.5 align-top whitespace-nowrap font-medium text-text-primary tabular-nums">
                       {course.examSlot || (course.examApplicability === 'na' ? 'N/A' : '—')}
                     </td>
 
-                    <td className="p-3 align-top">
+                    <td className="py-3 px-3.5 align-top">
                       {renderApplicabilityBadge(course.examApplicability)}
                     </td>
 
-                    <td className="p-3 align-top text-right">
+                    <td className="py-3 px-3.5 align-top text-right">
                       <button
                         type="button"
                         onClick={() =>
@@ -376,7 +376,7 @@ export function CourseOfferingsTab({
                         className={`min-h-[36px] px-3 rounded-btn text-xs font-semibold inline-flex items-center gap-1 transition-colors whitespace-nowrap ${
                           isSelected
                             ? 'bg-orange-500 hover:bg-orange-600 text-white'
-                            : 'bg-surface hover:bg-orange-50 text-orange-700 border border-orange-300'
+                            : 'bg-surface hover:bg-orange-50 text-orange-600 border border-orange-200 hover:border-orange-300'
                         }`}
                       >
                         {isSelected ? (

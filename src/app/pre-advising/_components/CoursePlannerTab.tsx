@@ -175,7 +175,7 @@ export function CoursePlannerTab({
       <section className="rounded-card bg-surface border border-app-border shadow-2xs p-4 space-y-4">
         <div className="flex items-center justify-between gap-2">
           <div>
-            <h2 className="text-base font-bold text-text-primary">Select Courses</h2>
+            <h2 className="text-base font-semibold text-text-primary tracking-tight">Select Courses</h2>
             <p className="text-xs text-text-muted">
               Search by code, title, or legacy alias (e.g. CSI 309)
             </p>
@@ -218,7 +218,7 @@ export function CoursePlannerTab({
         {/* Filter Controls */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
-            <label htmlFor="planner-trimester" className="block text-[11px] font-semibold text-text-muted mb-1">
+            <label htmlFor="planner-trimester" className="block text-xs font-medium text-text-secondary mb-1">
               Trimester
             </label>
             <select
@@ -239,7 +239,7 @@ export function CoursePlannerTab({
           </div>
 
           <div>
-            <label htmlFor="planner-category" className="block text-[11px] font-semibold text-text-muted mb-1">
+            <label htmlFor="planner-category" className="block text-xs font-medium text-text-secondary mb-1">
               Category
             </label>
             <select
@@ -258,7 +258,7 @@ export function CoursePlannerTab({
           </div>
 
           <div>
-            <label htmlFor="planner-major" className="block text-[11px] font-semibold text-text-muted mb-1">
+            <label htmlFor="planner-major" className="block text-xs font-medium text-text-secondary mb-1">
               Elective Major
             </label>
             <select
@@ -277,7 +277,7 @@ export function CoursePlannerTab({
           </div>
 
           <div>
-            <label htmlFor="planner-program" className="block text-[11px] font-semibold text-text-muted mb-1">
+            <label htmlFor="planner-program" className="block text-xs font-medium text-text-secondary mb-1">
               Program Tag
             </label>
             <select
@@ -294,9 +294,9 @@ export function CoursePlannerTab({
         </div>
 
         {/* Result count */}
-        <div className="flex items-center justify-between text-xs text-text-muted border-t border-app-border pt-2.5">
+        <div className="flex items-center justify-between text-xs text-text-muted border-t border-app-border pt-2.5 tabular-nums">
           <span>
-            Showing <strong className="text-text-primary">{filteredMatches.length}</strong> of{' '}
+            Showing <strong className="font-semibold text-text-primary">{filteredMatches.length}</strong> of{' '}
             {allCourses.length} courses
           </span>
         </div>
@@ -304,7 +304,7 @@ export function CoursePlannerTab({
         {/* Course list */}
         <div className="max-h-[520px] overflow-y-auto pr-1 space-y-2">
           {filteredMatches.length === 0 ? (
-            <div className="p-6 text-center rounded-lg bg-page border border-app-border text-sm text-text-muted">
+            <div className="p-6 text-center rounded-card bg-page border border-app-border text-sm text-text-muted">
               No courses match your search/filters.
             </div>
           ) : (
@@ -313,7 +313,7 @@ export function CoursePlannerTab({
               return (
                 <div
                   key={course.code}
-                  className={`p-3 rounded-lg border transition-colors ${
+                  className={`p-3 rounded-card border transition-colors ${
                     isSelected
                       ? 'bg-orange-50/70 border-orange-300'
                       : 'bg-page/60 hover:bg-subtle/60 border-app-border'
@@ -322,45 +322,45 @@ export function CoursePlannerTab({
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="text-sm font-bold text-text-primary font-mono">
+                        <span className="text-sm font-semibold text-text-primary">
                           {course.code}
                         </span>
                         {course.credits !== null && (
-                          <span className="px-1.5 py-0.5 rounded bg-surface border border-app-border text-[11px] font-medium text-text-secondary">
+                          <span className="px-1.5 py-0.5 rounded bg-surface border border-app-border text-[11px] font-medium text-text-secondary tabular-nums">
                             {course.credits} cr
                           </span>
                         )}
                         {course.examApplicability === 'final-only' && (
-                          <span className="px-1.5 py-0.5 rounded bg-amber-50 border border-amber-200 text-[11px] font-semibold text-amber-800">
+                          <span className="px-1.5 py-0.5 rounded-chip bg-amber-50 border border-amber-200 text-[11px] font-semibold text-amber-800">
                             Final only
                           </span>
                         )}
                         {course.examApplicability === 'na' && (
-                          <span className="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-[11px] font-medium text-text-muted">
+                          <span className="px-1.5 py-0.5 rounded-chip bg-slate-100 border border-slate-200 text-[11px] font-medium text-text-muted">
                             No exam
                           </span>
                         )}
                         {course.examApplicability === 'unknown' && (
-                          <span className="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-300 text-[11px] font-medium text-text-secondary">
+                          <span className="px-1.5 py-0.5 rounded-chip bg-slate-100 border border-slate-300 text-[11px] font-medium text-text-secondary">
                             Exam unknown
                           </span>
                         )}
                       </div>
 
-                      <p className="text-[13px] font-medium text-text-primary mt-0.5 leading-snug">
+                      <p className="text-sm text-text-secondary mt-0.5 leading-snug">
                         {course.title}
                       </p>
 
                       {matchedBy === 'alias' && matchedAlias && (
-                        <p className="text-[11px] font-semibold text-orange-700 mt-0.5">
+                        <p className="text-xs font-semibold text-orange-600 mt-0.5">
                           Matches alias: {matchedAlias}
                         </p>
                       )}
 
-                      <div className="flex flex-wrap items-center gap-1.5 mt-1.5 text-[11px] text-text-muted">
+                      <div className="flex flex-wrap items-center gap-1.5 mt-1.5 text-xs text-text-muted tabular-nums">
                         <span>{formatCourseExamLabel(course, examType, useFridaySchedule)}</span>
                         {!course.inOfferingPdf && (
-                          <span className="px-1.5 py-0.5 rounded bg-surface border border-app-border text-text-secondary">
+                          <span className="px-1.5 py-0.5 rounded bg-surface border border-app-border text-[11px] text-text-secondary">
                             {course.programs.includes('BSCSE')
                               ? 'Not in Offering PDF'
                               : 'BSDS Exam Only · No prereq data'}
@@ -377,7 +377,7 @@ export function CoursePlannerTab({
                       className={`min-h-[44px] min-w-[44px] px-3 rounded-btn text-xs font-semibold inline-flex items-center justify-center gap-1 shrink-0 transition-colors ${
                         isSelected
                           ? 'bg-orange-500 hover:bg-orange-600 text-white'
-                          : 'bg-surface hover:bg-orange-50 text-orange-700 border border-orange-300'
+                          : 'bg-surface hover:bg-orange-50 text-orange-600 border border-orange-200 hover:border-orange-300'
                       }`}
                       aria-label={
                         isSelected ? `Remove ${course.code}` : `Add ${course.code}`
@@ -409,13 +409,13 @@ export function CoursePlannerTab({
         <section className="rounded-card bg-surface border border-app-border shadow-2xs p-4 sm:p-5 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-app-border">
             <div>
-              <h2 className="text-lg font-bold text-text-primary">
+              <h2 className="text-lg font-semibold text-text-primary tracking-tight">
                 My Spring 2027 Plan
               </h2>
-              <p className="text-xs text-text-muted mt-0.5">
-                <strong>{selectedCourses.length}</strong> course
+              <p className="text-xs text-text-muted mt-0.5 tabular-nums">
+                <strong className="font-semibold text-text-primary">{selectedCourses.length}</strong> course
                 {selectedCourses.length === 1 ? '' : 's'} ·{' '}
-                <strong>{knownCredits}</strong> credits
+                <strong className="font-semibold text-text-primary">{knownCredits}</strong> credits
                 {unknownCreditCount > 0 &&
                   ` (+${unknownCreditCount} course${unknownCreditCount === 1 ? '' : 's'} without credit data)`}{' '}
                 · Saved in this browser
@@ -464,7 +464,7 @@ export function CoursePlannerTab({
                 return (
                   <div
                     key={course.code}
-                    className={`p-3 rounded-lg border space-y-2 ${
+                    className={`p-3 rounded-card border space-y-2 ${
                       isClashing
                         ? 'bg-red-50/70 border-red-300'
                         : isSameDay
@@ -475,19 +475,19 @@ export function CoursePlannerTab({
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="text-sm font-bold font-mono text-text-primary">
+                          <span className="text-sm font-semibold text-text-primary">
                             {course.code}
                           </span>
                           {course.aliases.length > 0 && (
-                            <span className="text-[11px] text-text-muted font-mono">
+                            <span className="text-xs text-text-muted">
                               ({course.aliases.join('/')})
                             </span>
                           )}
-                          <span className="px-1.5 py-0.5 rounded bg-surface border border-app-border text-[11px] font-medium text-text-secondary">
+                          <span className="px-1.5 py-0.5 rounded bg-surface border border-app-border text-[11px] font-medium text-text-secondary tabular-nums">
                             {course.credits !== null ? `${course.credits} cr` : '? cr'}
                           </span>
                         </div>
-                        <p className="text-[13px] font-semibold text-text-primary leading-snug mt-0.5">
+                        <p className="text-sm text-text-secondary leading-snug mt-0.5">
                           {course.title}
                         </p>
                       </div>
@@ -502,19 +502,19 @@ export function CoursePlannerTab({
                       </button>
                     </div>
 
-                    <div className="text-xs text-text-secondary flex items-center gap-1.5">
+                    <div className="text-xs text-text-secondary flex items-center gap-1.5 tabular-nums">
                       <Clock className="w-3.5 h-3.5 text-text-muted shrink-0" />
                       <span>{formatCourseExamLabel(course, examType, useFridaySchedule)}</span>
                     </div>
 
                     {/* Prerequisite & Discrepancy Flags */}
-                    <div className="pt-1 border-t border-app-border/70 text-[11px] space-y-1">
+                    <div className="pt-1.5 border-t border-app-border/70 text-xs space-y-1">
                       {course.prerequisiteCoverage === 'unavailable' ? (
                         <p className="text-text-muted">
                           Prerequisites: Unavailable (not covered in BSCSE Offering PDF)
                         </p>
                       ) : course.minCredits !== null ? (
-                        <p className="text-text-secondary font-medium">
+                        <p className="text-text-secondary font-medium tabular-nums">
                           Prereq: Minimum {course.minCredits} completed credits
                         </p>
                       ) : course.prerequisiteCourses.length > 0 ? (
@@ -525,7 +525,7 @@ export function CoursePlannerTab({
                               key={prereq}
                               type="button"
                               onClick={() => onSelectCourseForPrereqs?.(prereq)}
-                              className="px-1.5 py-0.5 rounded bg-surface border border-app-border hover:border-orange-300 text-text-primary font-mono font-medium"
+                              className="px-1.5 py-0.5 rounded bg-surface border border-app-border hover:border-orange-300 text-text-primary text-[11px] font-semibold"
                             >
                               {prereq}
                             </button>
@@ -560,12 +560,12 @@ export function CoursePlannerTab({
               <div
                 role="group"
                 aria-label="Exam schedule mode"
-                className="inline-flex rounded-btn bg-page p-1 border border-app-border"
+                className="inline-flex rounded-card bg-page p-1 border border-app-border"
               >
                 <button
                   type="button"
                   onClick={() => onExamTypeChange('mid')}
-                  className={`min-h-[40px] px-4 rounded-md text-xs font-bold transition-colors ${
+                  className={`min-h-[40px] px-4 rounded-btn text-xs font-semibold transition-colors ${
                     examType === 'mid'
                       ? 'bg-orange-500 text-white shadow-2xs'
                       : 'text-text-secondary hover:text-text-primary'
@@ -576,7 +576,7 @@ export function CoursePlannerTab({
                 <button
                   type="button"
                   onClick={() => onExamTypeChange('final')}
-                  className={`min-h-[40px] px-4 rounded-md text-xs font-bold transition-colors ${
+                  className={`min-h-[40px] px-4 rounded-btn text-xs font-semibold transition-colors ${
                     examType === 'final'
                       ? 'bg-orange-500 text-white shadow-2xs'
                       : 'text-text-secondary hover:text-text-primary'
@@ -709,19 +709,19 @@ export function CoursePlannerTab({
           {/* 7-Day x 3-Slot Exam Timetable */}
           <div className="space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-sm font-bold text-text-primary">
+              <h3 className="text-sm font-semibold text-text-primary tracking-tight">
                 7-Day Exam Template ({examType === 'mid' ? 'Mid Exam' : 'Final Exam'})
               </h3>
-              <span className="text-[11px] text-text-muted">
+              <span className="text-xs text-text-muted">
                 Day 1–Day 7 only · Official calendar dates &amp; weekdays not yet assigned
               </span>
             </div>
 
-            <div className="overflow-x-auto border border-app-border rounded-lg">
+            <div className="overflow-x-auto border border-app-border rounded-card">
               <table className="w-full min-w-[740px] border-collapse text-left">
                 <thead>
                   <tr className="bg-subtle border-b border-app-border">
-                    <th className="p-2.5 text-xs font-bold text-text-secondary w-[140px]">
+                    <th className="p-2.5 text-xs font-semibold uppercase tracking-wider text-text-muted w-[140px]">
                       Slot ({useFridaySchedule ? 'Friday' : 'Regular'})
                     </th>
                     {SPRING27_DAYS.map((day) => {
@@ -730,7 +730,7 @@ export function CoursePlannerTab({
                       return (
                         <th
                           key={day}
-                          className={`p-2.5 text-xs font-bold text-center border-l border-app-border ${
+                          className={`p-2.5 text-xs font-semibold text-center border-l border-app-border tabular-nums ${
                             hasClash
                               ? 'bg-red-50 text-red-800'
                               : hasSameDay
@@ -759,10 +759,10 @@ export function CoursePlannerTab({
                     return (
                       <tr key={slot} className="border-b last:border-b-0 border-app-border">
                         <td className="p-2.5 bg-page/70 align-top">
-                          <div className="text-xs font-bold text-text-primary">
+                          <div className="text-xs font-semibold text-text-primary">
                             {slotMeta.label}
                           </div>
-                          <div className="text-[11px] text-text-muted">
+                          <div className="text-[11px] text-text-muted tabular-nums">
                             {slotMeta.timeRange}
                           </div>
                           {slot === 'T3' && useFridaySchedule && (
@@ -788,13 +788,13 @@ export function CoursePlannerTab({
                                   {cellCourses.map((c) => (
                                     <div
                                       key={c.code}
-                                      className={`px-2 py-1.5 rounded border text-[11px] ${
+                                      className={`px-2 py-1.5 rounded-btn border text-[11px] ${
                                         isCellClash
                                           ? 'bg-red-100 border-red-300 text-red-900'
                                           : 'bg-orange-50 border-orange-200 text-orange-900'
                                       }`}
                                     >
-                                      <div className="font-bold font-mono leading-tight">
+                                      <div className="font-semibold leading-tight">
                                         {c.code}
                                       </div>
                                       <div className="text-[11px] leading-tight line-clamp-2 opacity-90">

@@ -45,7 +45,7 @@ export function PrerequisitesTab({
       <div className="rounded-card bg-surface border border-app-border shadow-2xs p-4 sm:p-5 space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h2 className="text-lg font-bold text-text-primary flex items-center gap-2">
+            <h2 className="text-lg font-semibold text-text-primary tracking-tight flex items-center gap-2">
               <GitBranch className="w-4 h-4 text-orange-500" />
               <span>Spring 2027 Prerequisite Directory</span>
             </h2>
@@ -53,8 +53,8 @@ export function PrerequisitesTab({
               Covers BSCSE courses from the Spring 2027 Offering PDF. BSDS prerequisites are not included in the source documents.
             </p>
           </div>
-          <span className="text-xs text-text-muted shrink-0">
-            Showing <strong className="text-text-primary">{directoryCourses.length}</strong> courses
+          <span className="text-xs text-text-muted shrink-0 tabular-nums">
+            Showing <strong className="font-semibold text-text-primary">{directoryCourses.length}</strong> courses
           </span>
         </div>
 
@@ -98,19 +98,19 @@ export function PrerequisitesTab({
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-base font-bold font-mono text-text-primary">
+                    <span className="text-sm sm:text-base font-semibold text-text-primary">
                       {course.code}
                     </span>
-                    <span className="text-sm font-semibold text-text-primary">
+                    <span className="text-sm font-medium text-text-secondary">
                       {course.title}
                     </span>
                     {course.credits !== null && (
-                      <span className="px-2 py-0.5 rounded-chip bg-page border border-app-border text-[11px] font-medium text-text-secondary">
+                      <span className="px-2 py-0.5 rounded-chip bg-page border border-app-border text-xs font-medium text-text-secondary tabular-nums">
                         {course.credits} cr
                       </span>
                     )}
                     {course.recommendedTrimester && (
-                      <span className="px-2 py-0.5 rounded-chip bg-orange-50 border border-orange-200 text-orange-700 text-[11px] font-semibold">
+                      <span className="px-2 py-0.5 rounded-chip bg-orange-50 border border-orange-200 text-orange-600 text-xs font-semibold tabular-nums">
                         Trim {course.recommendedTrimester}
                       </span>
                     )}
@@ -132,12 +132,12 @@ export function PrerequisitesTab({
                   /* Simple 3-column visual prerequisite relationship */
                   <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-2.5">
                     {/* Required Prerequisites */}
-                    <div className="p-3 rounded-lg bg-page border border-app-border h-full flex flex-col justify-center">
-                      <div className="text-[11px] font-bold uppercase tracking-wide text-text-muted mb-1.5">
+                    <div className="p-3 rounded-btn bg-page border border-app-border h-full flex flex-col justify-center">
+                      <div className="text-[11px] font-semibold uppercase tracking-wider text-text-muted mb-1.5">
                         Requires
                       </div>
                       {rel.minCredits !== null ? (
-                        <span className="inline-flex w-fit px-2.5 py-1 rounded bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold">
+                        <span className="inline-flex w-fit px-2.5 py-1 rounded-btn bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold tabular-nums">
                           Minimum {rel.minCredits} credits
                         </span>
                       ) : rel.requiredCourses.length === 0 ? (
@@ -149,7 +149,7 @@ export function PrerequisitesTab({
                               key={req.code}
                               type="button"
                               onClick={() => setQuery(req.code)}
-                              className={`px-2 py-1 rounded border text-xs font-mono font-semibold transition-colors ${
+                              className={`px-2 py-1 rounded-btn border text-xs font-semibold transition-colors ${
                                 req.isSelfReference
                                   ? 'bg-amber-50 border-amber-300 text-amber-900'
                                   : 'bg-surface border-app-border hover:border-orange-300 text-text-primary'
@@ -168,8 +168,8 @@ export function PrerequisitesTab({
                     </div>
 
                     {/* Current Course Node */}
-                    <div className="p-3 rounded-lg bg-orange-50/70 border border-orange-300 text-center">
-                      <div className="text-xs font-bold font-mono text-orange-700">
+                    <div className="p-3 rounded-btn bg-orange-50/70 border border-orange-300 text-center">
+                      <div className="text-sm font-semibold text-orange-600">
                         {course.code}
                       </div>
                       <div className="text-xs font-medium text-text-primary mt-0.5">
@@ -182,8 +182,8 @@ export function PrerequisitesTab({
                     </div>
 
                     {/* Direct Dependents (Unlocks) */}
-                    <div className="p-3 rounded-lg bg-page border border-app-border h-full flex flex-col justify-center">
-                      <div className="text-[11px] font-bold uppercase tracking-wide text-text-muted mb-1.5">
+                    <div className="p-3 rounded-btn bg-page border border-app-border h-full flex flex-col justify-center">
+                      <div className="text-[11px] font-semibold uppercase tracking-wider text-text-muted mb-1.5 tabular-nums">
                         Directly Unlocks ({rel.directDependents.length})
                       </div>
                       {rel.directDependents.length === 0 ? (
@@ -195,7 +195,7 @@ export function PrerequisitesTab({
                               key={dep.code}
                               type="button"
                               onClick={() => setQuery(dep.code)}
-                              className="px-2 py-1 rounded bg-surface border border-app-border hover:border-orange-300 text-xs font-mono font-semibold text-text-primary transition-colors"
+                              className="px-2 py-1 rounded-btn bg-surface border border-app-border hover:border-orange-300 text-xs font-semibold text-text-primary transition-colors"
                               title={dep.title}
                             >
                               {dep.code}

@@ -84,80 +84,72 @@ export default function PreAdvisingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-page text-text-primary flex flex-col">
-      <main className={`${PAGE_MAX_W} mx-auto w-full px-4 sm:px-6 py-6 sm:py-8 flex-1 space-y-6`}>
-        {/* Header */}
-        <header className="space-y-3">
+    <div className="min-h-[100dvh] flex flex-col bg-page text-text-primary">
+      {/* Page Sub-Header matching /exams & /faculty */}
+      <div className="border-b border-app-border bg-surface">
+        <div className={`${PAGE_MAX_W} mx-auto px-4 sm:px-6 py-4 space-y-1.5`}>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2.5 py-1 rounded-chip bg-orange-50 text-orange-700 border border-orange-200 text-xs font-semibold">
-                Spring 2027 · Temporary Pre-Advising
-              </span>
-              <span className="px-2.5 py-1 rounded-chip bg-surface text-text-secondary border border-app-border text-xs font-medium">
-                {dataset.counts.offeringDeduplicatedCourses} BSCSE offerings ·{' '}
-                {dataset.counts.bsdsExamOnlyCourses} BSDS template-only
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h1 className="text-[28px] font-bold text-text-primary tracking-tight">
+                Spring 2027 Pre-Advising Planner
+              </h1>
+              <span className="px-2.5 py-0.5 rounded-chip bg-orange-50 text-orange-600 border border-orange-200 text-xs font-bold tabular-nums">
+                {dataset.counts.offeringDeduplicatedCourses} BSCSE · {dataset.counts.bsdsExamOnlyCourses} BSDS
               </span>
             </div>
 
             <Link
               href="/builder"
-              className="text-xs font-semibold text-orange-600 hover:text-orange-700 inline-flex items-center gap-1"
+              className="text-xs font-semibold text-orange-600 hover:text-orange-600/80 inline-flex items-center gap-1 transition-colors"
             >
-              <span>Looking for Fall 2026 Routine Builder?</span>
+              <span>Fall 2026 Routine Builder</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
-          <div>
-            <h1 className="text-[28px] font-bold text-text-primary tracking-tight">
-              Spring 2027 Pre-Advising Planner
-            </h1>
-            <p className="text-sm text-text-secondary mt-1 max-w-3xl">
-              Select courses before registration, verify prerequisites, and check Mid &amp; Final exam slots for clashes using the Spring 2027 BSCSE Course Offering and Revised Exam Template.
-            </p>
-          </div>
+          <p className="text-sm text-text-secondary max-w-3xl">
+            Select courses before registration, verify prerequisites, and check Mid &amp; Final exam slots for clashes.
+          </p>
+          <p className="text-xs text-text-muted">
+            Course offerings and prerequisites cover <strong className="font-semibold text-text-secondary">BSCSE</strong> from the Offering PDF; exam slots cover <strong className="font-semibold text-text-secondary">BSCSE &amp; BSDS</strong> from the Revised Exam Template. Calendar dates are omitted until published.
+          </p>
+        </div>
+      </div>
 
-          {/* Scope & Data Coverage Disclaimer */}
-          <div className="p-3 rounded-lg bg-orange-50/70 border border-orange-200 text-xs text-text-secondary flex items-start gap-2.5">
-            <Info className="w-4 h-4 text-orange-600 shrink-0 mt-0.5" />
-            <div className="space-y-0.5">
-              <p>
-                <strong className="text-text-primary">Data scope:</strong> Course offerings and prerequisites come from the{' '}
-                <strong className="text-text-primary">BSCSE</strong> offering PDF; exam slots &amp; applicability follow the{' '}
-                <strong className="text-text-primary">Revised Exam Template</strong> (BSCSE + BSDS). BSDS offerings and prerequisites are not covered in the source documents.
-              </p>
-              <p className="text-[11px] text-text-muted">
-                No login or student ID is required. Calendar dates/weekdays are intentionally omitted until the official dated Spring 2027 exam notice is released.
-              </p>
-            </div>
-          </div>
-        </header>
+      <main className={`${PAGE_MAX_W} mx-auto w-full px-4 sm:px-6 py-5 flex-1 space-y-5`}>
+        {/* Notice Banner */}
+        <div className="px-3.5 py-2.5 rounded-card bg-orange-50/70 border border-orange-200 text-xs text-text-secondary flex items-start gap-2.5">
+          <Info className="w-4 h-4 text-orange-500 shrink-0 mt-0.5" />
+          <p>
+            <strong className="font-semibold text-text-primary">Temporary Pre-Advising Scope:</strong> BSDS course offerings and prerequisites are not covered in the source documents. No login or student ID is required.
+          </p>
+        </div>
 
         {/* Tab Navigation */}
         <div
           role="tablist"
           aria-label="Spring 2027 Pre-Advising sections"
-          className="flex flex-wrap items-center gap-2 border-b border-app-border pb-3"
+          className="inline-flex flex-wrap items-center p-1 rounded-card bg-surface border border-app-border shadow-2xs gap-1"
         >
           <button
             type="button"
             role="tab"
             aria-selected={activeTab === 'planner'}
             onClick={() => setActiveTab('planner')}
-            className={`min-h-[44px] px-4 py-2 rounded-btn text-sm font-semibold inline-flex items-center gap-2 transition-colors ${
+            className={`min-h-[44px] sm:min-h-[38px] px-4 py-1.5 rounded-btn text-sm font-semibold inline-flex items-center gap-2 transition-colors ${
               activeTab === 'planner'
-                ? 'bg-orange-500 text-white shadow-2xs'
-                : 'bg-surface text-text-secondary hover:text-text-primary border border-app-border hover:border-orange-300'
+                ? 'bg-orange-500 text-white shadow-xs'
+                : 'text-text-secondary hover:text-text-primary'
             }`}
           >
             <Calendar className="w-4 h-4" />
             <span>Course Planner</span>
             {selectedCodes.length > 0 && (
               <span
-                className={`px-1.5 py-0.5 rounded-full text-[11px] font-bold font-mono ${
+                className={`px-2 py-0.5 rounded-chip text-xs font-bold tabular-nums ${
                   activeTab === 'planner'
-                    ? 'bg-white/20 text-white'
-                    : 'bg-orange-50 text-orange-700 border border-orange-200'
+                    ? 'bg-white/25 text-white'
+                    : 'bg-orange-50 text-orange-600 border border-orange-200'
                 }`}
               >
                 {selectedCodes.length}
@@ -170,10 +162,10 @@ export default function PreAdvisingPage() {
             role="tab"
             aria-selected={activeTab === 'offerings'}
             onClick={() => setActiveTab('offerings')}
-            className={`min-h-[44px] px-4 py-2 rounded-btn text-sm font-semibold inline-flex items-center gap-2 transition-colors ${
+            className={`min-h-[44px] sm:min-h-[38px] px-4 py-1.5 rounded-btn text-sm font-semibold inline-flex items-center gap-2 transition-colors ${
               activeTab === 'offerings'
-                ? 'bg-orange-500 text-white shadow-2xs'
-                : 'bg-surface text-text-secondary hover:text-text-primary border border-app-border hover:border-orange-300'
+                ? 'bg-orange-500 text-white shadow-xs'
+                : 'text-text-secondary hover:text-text-primary'
             }`}
           >
             <BookOpen className="w-4 h-4" />
@@ -185,10 +177,10 @@ export default function PreAdvisingPage() {
             role="tab"
             aria-selected={activeTab === 'prerequisites'}
             onClick={() => setActiveTab('prerequisites')}
-            className={`min-h-[44px] px-4 py-2 rounded-btn text-sm font-semibold inline-flex items-center gap-2 transition-colors ${
+            className={`min-h-[44px] sm:min-h-[38px] px-4 py-1.5 rounded-btn text-sm font-semibold inline-flex items-center gap-2 transition-colors ${
               activeTab === 'prerequisites'
-                ? 'bg-orange-500 text-white shadow-2xs'
-                : 'bg-surface text-text-secondary hover:text-text-primary border border-app-border hover:border-orange-300'
+                ? 'bg-orange-500 text-white shadow-xs'
+                : 'text-text-secondary hover:text-text-primary'
             }`}
           >
             <GitBranch className="w-4 h-4" />
