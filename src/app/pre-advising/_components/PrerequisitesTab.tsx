@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   PrerequisiteRelation,
   Spring27Course,
@@ -18,6 +18,50 @@ interface PrerequisitesTabProps {
   onRemoveCourse?: (code: string) => void;
 }
 
+interface ClickableCourseCardProps {
+  code: string;
+  title: string | null;
+  isWarning?: boolean;
+  onNavigate: (code: string) => void;
+}
+
+function ClickableCourseCard({
+  code,
+  title,
+  isWarning = false,
+  onNavigate,
+}: ClickableCourseCardProps) {
+  return (
+    <button
+      type="button"
+      onClick={() => onNavigate(code)}
+      className={`w-full min-h-[44px] px-3 py-2 rounded-btn border text-left transition-colors flex flex-col justify-center gap-0.5 cursor-pointer group ${
+        isWarning
+          ? 'bg-amber-50 border-amber-300 hover:bg-amber-100/70'
+          : 'bg-surface border-app-border hover:bg-orange-50/70 hover:border-orange-300'
+      }`}
+      title={title ? `${code} — ${title}` : code}
+    >
+      <span
+        className={`text-xs font-bold leading-tight ${
+          isWarning ? 'text-amber-900' : 'text-text-primary group-hover:text-orange-600'
+        }`}
+      >
+        {code}
+      </span>
+      {title && (
+        <span
+          className={`text-[11px] font-medium leading-snug break-words ${
+            isWarning ? 'text-amber-800' : 'text-text-secondary'
+          }`}
+        >
+          {title}
+        </span>
+      )}
+    </button>
+  );
+}
+
 export function PrerequisitesTab({
   allCourses,
   relations,
@@ -27,13 +71,27 @@ export function PrerequisitesTab({
   onRemoveCourse,
 }: PrerequisitesTabProps) {
   const [query, setQuery] = useState(focusedCode || '');
+  const sectionTopRef = useRef<HTMLElement | null>(null);
   const selectedSet = useMemo(() => new Set(selectedCodes), [selectedCodes]);
+
+  const courseTitleByCode = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const c of allCourses) {
+      map.set(c.code, c.title);
+    }
+    return map;
+  }, [allCourses]);
 
   useEffect(() => {
     if (focusedCode) {
       setQuery(focusedCode);
     }
   }, [focusedCode]);
+
+  const handleNavigateToCourse = (code: string) => {
+    setQuery(code);
+    sectionTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   const directoryCourses = useMemo(() => {
     // Only courses covered in BSCSE offering PDF have prerequisite definitions;
@@ -48,7 +106,7 @@ export function PrerequisitesTab({
   }, [allCourses, query]);
 
   return (
-    <section className="space-y-4">
+    <section ref={sectionTopRef} className="space-y-4">
       <div className="rounded-card bg-surface border border-app-border shadow-2xs p-4 sm:p-5 space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
@@ -105,7 +163,7 @@ export function PrerequisitesTab({
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-sm sm:text-base font-semibold text-text-primary">
+                    <span className="text-sm sm:text-base font-bold text-text-primary">
                       {course.code}
                     </span>
                     <span className="text-sm font-medium text-text-secondary">
@@ -167,15 +225,15 @@ export function PrerequisitesTab({
                 </div>
 
                 {course.prerequisiteCoverage === 'unavailable' ? (
-                  <p className="text-xs text-text-muted bg-page px-3 py-2 rounded-lg border border-app-border">
+                  <p className="text-xs text-text-muted bg-page px-3 py-2 rounded-btn border border-app-border">
                     Prerequisite data unavailable (course appears only on the Exam Template / BSDS track).
                   </p>
                 ) : (
-                  /* Simple 3-column visual prerequisite relationship */
-                  <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-2.5">
+                  /* Three-column visual prerequisite relationship */
+                  <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto_minmax(180px,220px)_auto_minmax(0,1fr)] items-center gap-2.5">
                     {/* Required Prerequisites */}
                     <div className="p-3 rounded-btn bg-page border border-app-border h-full flex flex-col justify-center">
-                      <div className="text-[11px] font-semibold uppercase tracking-wider text-text-muted mb-1.5">
+                      <div className="text-[11px] font-semibold uppercase tracking-wider text-text-muted mb-2">
                         Requires
                       </div>
                       {rel.minCredits !== null ? (
@@ -183,20 +241,22 @@ export function PrerequisitesTab({
                           Minimum {rel.minCredits} credits
                         </span>
                       ) : course.prerequisitesByMajor && course.prerequisitesByMajor.length > 0 ? (
-                        <div className="space-y-1.5">
+                        <div className="space-y-2.5">
                           {course.prerequisitesByMajor.map((entry) => (
-                            <div key={entry.major} className="flex flex-wrap items-center gap-1.5">
-                              <span className="text-xs text-text-muted">{entry.major}:</span>
-                              {entry.courses.map((reqCode) => (
-                                <button
-                                  key={reqCode}
-                                  type="button"
-                                  onClick={() => setQuery(reqCode)}
-                                  className="px-2 py-0.5 rounded-btn border bg-surface border-app-border hover:border-orange-300 text-text-primary text-xs font-semibold transition-colors"
-                                >
-                                  {reqCode}
-                                </button>
-                              ))}
+                            <div key={entry.major} className="space-y-1">
+                              <div className="text-xs font-medium text-text-muted">
+                                {entry.major}:
+                              </div>
+                              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-2">
+                                {entry.courses.map((reqCode) => (
+                                  <ClickableCourseCard
+                                    key={reqCode}
+                                    code={reqCode}
+                                    title={courseTitleByCode.get(reqCode) ?? null}
+                                    onNavigate={handleNavigateToCourse}
+                                  />
+                                ))}
+                              </div>
                             </div>
                           ))}
                           {course.isHistoricalFallback && (
@@ -208,63 +268,54 @@ export function PrerequisitesTab({
                       ) : rel.requiredCourses.length === 0 ? (
                         <span className="text-xs text-text-muted">No prerequisite</span>
                       ) : (
-                        <div className="flex flex-wrap gap-1.5">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-2">
                           {rel.requiredCourses.map((req) => (
-                            <button
+                            <ClickableCourseCard
                               key={req.code}
-                              type="button"
-                              onClick={() => setQuery(req.code)}
-                              className={`px-2 py-1 rounded-btn border text-xs font-semibold transition-colors ${
-                                req.isSelfReference
-                                  ? 'bg-amber-50 border-amber-300 text-amber-900'
-                                  : 'bg-surface border-app-border hover:border-orange-300 text-text-primary'
-                              }`}
-                              title={req.course ? req.course.title : req.code}
-                            >
-                              {req.code}
-                            </button>
+                              code={req.code}
+                              title={req.course?.title ?? courseTitleByCode.get(req.code) ?? null}
+                              isWarning={req.isSelfReference}
+                              onNavigate={handleNavigateToCourse}
+                            />
                           ))}
                         </div>
                       )}
                     </div>
 
-                    <div className="hidden md:flex justify-center text-orange-500">
+                    <div className="hidden lg:flex justify-center text-orange-500">
                       <ArrowRight className="w-4 h-4" />
                     </div>
 
                     {/* Current Course Node */}
                     <div className="p-3 rounded-btn bg-orange-50/70 border border-orange-300 text-center">
-                      <div className="text-sm font-semibold text-orange-600">
+                      <div className="text-sm font-bold text-orange-600">
                         {course.code}
                       </div>
-                      <div className="text-xs font-medium text-text-primary mt-0.5">
+                      <div className="text-xs font-medium text-text-primary mt-0.5 break-words">
                         {course.title}
                       </div>
                     </div>
 
-                    <div className="hidden md:flex justify-center text-orange-500">
+                    <div className="hidden lg:flex justify-center text-orange-500">
                       <ArrowRight className="w-4 h-4" />
                     </div>
 
                     {/* Direct Dependents (Unlocks) */}
                     <div className="p-3 rounded-btn bg-page border border-app-border h-full flex flex-col justify-center">
-                      <div className="text-[11px] font-semibold uppercase tracking-wider text-text-muted mb-1.5 tabular-nums">
+                      <div className="text-[11px] font-semibold uppercase tracking-wider text-text-muted mb-2 tabular-nums">
                         Directly Unlocks ({rel.directDependents.length})
                       </div>
                       {rel.directDependents.length === 0 ? (
                         <span className="text-xs text-text-muted">None listed</span>
                       ) : (
-                        <div className="flex flex-wrap gap-1.5">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-2">
                           {rel.directDependents.map((dep) => (
-                            <button
+                            <ClickableCourseCard
                               key={dep.code}
-                              type="button"
-                              onClick={() => setQuery(dep.code)}
-                              className="px-2 py-1 rounded-btn bg-surface border border-app-border hover:border-orange-300 text-xs font-semibold text-text-primary transition-colors"
-                              title={dep.title}
-                            >
-                              {dep.code}
-                            </button>
+                              code={dep.code}
+                              title={courseTitleByCode.get(dep.code) ?? dep.title}
+                              onNavigate={handleNavigateToCourse}
+                            />
                           ))}
                         </div>
                       )}
