@@ -600,3 +600,17 @@ Following a session interruption audit:
   - `getFacultyLeaderboards()` is deferred via `useMemo` until the user clicks Expand (`aria-expanded`, `aria-controls="teaching-load-leaderboard-panel"`, keyboard focus ring, `motion-reduce:animate-none`).
 - **Pluralization Helper (`src/lib/format.ts`)**:
   - Added shared `plural(n, singular, pluralForm?)` helper and applied it across Faculty Spotlight, mobile accordion cards, and detail tiles (`1 section` vs `2 sections`, `1 course` vs `2 courses`).
+
+## Decision 22: Spring 2027 Pre-Advising Planner (Initial Implementation)
+- **Strict Separation from Fall 2026 Data & Solver**:
+  - Added standalone Spring 2027 datasets (`data/spring27-courses.json`, `data/spring27-exams.json`) extracted via `scripts/extract_spring27.py` (`npm run extract:spring27`) and verified against `docs/spring27-extraction-audit.md`.
+  - Fall 2026 data files (`sections.json`, `courses.json`, `faculty.json`, `exams.json`), the Web Worker routine solver, and existing Fall 2026 Builder/Directory/Exams workflows remain untouched.
+- **Authoritative Sources & Coverage Boundaries**:
+  - `BSCSE-Course-Offering-Spring-27_Searchable.pdf` supplies BSCSE course info, deduplicated category/major associations, recommended trimesters, credits, and prerequisites (excluding 8 placeholder rows into `placeholderSlots`).
+  - `IMG_20261215_0001_compressed-1.pdf` (Revised Exam Template) is authoritative for Day 1–7 × T1/T2/T3 slots, course code aliases, BSCSE/BSDS tags, and `(Only Final Exam)` markers.
+  - Discrepancies are flagged transparently rather than silently corrected: 10 BSCSE courses marked Final-only on the template despite appearing unmarked in the Offering PDF, `CSE 4327` self-prerequisite, `CSE 4531` co-trimester prerequisite `CSE 4509`, alternative-trimester courses (`CSE 4813`, `CSE 4949`) appearing on the exam template, 3 BSCSE template-only courses (`BDS 1201`, `CSE 4523`, `CSE 4399`), and incomplete BSDS offering/prerequisite coverage (`prerequisiteCoverage: "unavailable"`).
+- **Clash Rules & Privacy**:
+  - Actual clash = same `day` and same `slot` (`T1`/`T2`/`T3`) within active exam mode (`mid` excludes `final-only`; `final` includes `mid-and-final` and `final-only`).
+  - Courses with `N/A` or `unknown` exam timing never trigger false clashes, and schedules containing `unknown` exam courses explicitly report `isGuaranteedClashFree: false`.
+  - Actual calendar dates/weekdays are intentionally omitted until the official Spring 2027 notice is released; Friday time adjustments (`T1` 8:30–10:30, `T2` 11:00–1:00) are shown cleanly via toggle.
+  - Selection persists strictly client-side in `uiu-rb:spring27-pre-advising:v1`; no authentication or student ID is collected.

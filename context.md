@@ -241,7 +241,7 @@ uiu-routine-builder/
   - Desktop height 64px (`h-16`), mobile height 52px (`h-[52px]`).
   - Layout: CSS Grid `grid-cols-[1fr_auto_1fr] items-center`.
     - Left (start): `<BrandLogo size="nav" />` and brand text.
-    - Center: Nav links (`Home`, `Builder`, `Course Directory`, `Faculty Directory`, `Exams`) driven from `NAV_ITEMS` in `src/config/nav.ts` with reserved 2px transparent bottom border (`border-b-2 border-transparent`, active `border-orange-500 font-semibold text-orange-600`), ensuring mathematically invariant coordinates across routes.
+    - Center: Nav links (`Home`, `Builder`, `Course Directory`, `Faculty Directory`, `Exams`, `Pre-Advising`) driven from `NAV_ITEMS` in `src/config/nav.ts` with reserved 2px transparent bottom border (`border-b-2 border-transparent`, active `border-orange-500 font-semibold text-orange-600`), ensuring mathematically invariant coordinates across routes.
     - Right (end): Route-driven action cluster configured in `src/config/nav.ts`.
 - **Page Max-Width Knob**:
   - Single source of truth: `--page-max-w: 1440px;` in `src/app/globals.css`.
@@ -425,3 +425,7 @@ Key prompts and tasks executed during development:
     - Course Directory (`/faculty`): Header chip, `?view=dropped` query param, collapsible Dropped Sections panel with search/program filters, struck-through dropped section rows, disabled Prefer/Avoid controls.
     - Faculty Directory (`/faculty-directory`): Added "Most dropped sections" leaderboard card with tie ranks (`=1`), percentage bar, and TBA footnote. Dropped sections listed in collapsed details on faculty profile page.
     - Stale user state: Stale locks cleared with notice, saved routines show "Section dropped".
+20. `spring27-pre-advising`: Initial Spring 2027 Pre-Advising Planner (`/pre-advising`):
+    - Extracted & verified `data/spring27-courses.json` (73 deduplicated BSCSE offerings + 8 placeholders + 3 template-only BSCSE + 27 BSDS exam-only) and `data/spring27-exams.json` (84 template entries across Day 1–7 × T1/T2/T3) via `scripts/extract_spring27.py` (`npm run extract:spring27`), with full audit in `docs/spring27-extraction-audit.md`.
+    - Added 6th nav link `Pre-Advising` (`/pre-advising`), footer link, and compact Spring 2027 announcement CTA on `/` without touching Fall 2026 solver or datasets.
+    - Built `src/lib/preAdvising.ts` + 3 tabs (`Course Planner`, `Course Offerings`, `Prerequisites`), Mid vs Final exam clash detection (red clashes, amber same-day, green clear, separate unknown/N/A/Final-only disclosures), Friday slot timing toggle, localStorage (`uiu-rb:spring27-pre-advising:v1`), and Vitest coverage in `src/lib/__tests__/preAdvising.test.ts`.
