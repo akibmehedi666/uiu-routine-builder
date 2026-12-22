@@ -278,4 +278,15 @@ describe('Fall 2026 Historical Supplement: CSE 4891 (Data Mining)', () => {
     expect(relations.get('CSE 4889')?.directDependents.map((d) => d.code)).toContain('CSE 4891');
     expect(relations.get('CSE 3811')?.directDependents.map((d) => d.code)).toContain('CSE 4891');
   });
+
+  it('uses the full title "AI Literacy and Prompt Engineering" for GED 1005 while preserving code, credits, prereqs, and exam slot', () => {
+    const ged = courses.find((c) => c.code === 'GED 1005');
+    expect(ged?.title).toBe('AI Literacy and Prompt Engineering');
+    expect(ged?.credits).toBe(3);
+    expect(ged?.prerequisiteCourses).toEqual([]);
+    expect(ged?.examDay).toBe(1);
+    expect(ged?.examSlot).toBe('T1');
+    expect(ged?.examApplicability).toBe('final-only');
+    expect(searchSpring27Courses(courses, 'Prompt Engineering').map((r) => r.course.code)).toContain('GED 1005');
+  });
 });

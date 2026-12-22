@@ -157,7 +157,7 @@ OFFERING_ROWS: list[dict[str, Any]] = [
     row("Trimester 12", 12, "FYDP", None, "CSE 4000 C", "Final Year Design Project - III", 2, "CSE 4000 A & CSE 4000 B", None, None, is_fydp=True),
 
     # General Education Optional-I, II, III in Trimester 9, 10, 11
-    row("General Education Optional", [9, 10, 11, 12], "GED Optional", None, "GED 1005", "Engineering", 3, "X", 1, "T1", is_recommended_ged=True, source_flags=["ged1005-short-title-in-pdf"]),
+    row("General Education Optional", [9, 10, 11, 12], "GED Optional", None, "GED 1005", "AI Literacy and Prompt Engineering", 3, "X", 1, "T1", is_recommended_ged=True, source_flags=["ged1005-short-title-in-pdf"]),
     row("General Education Optional", [9, 10, 11, 12], "GED Optional", None, "ECO 4101", "Economics", 3, "X", 6, "T1"),
     row("General Education Optional", [9, 10, 11, 12], "GED Optional", None, "IPE 3401", "Industrial and Operational", 3, "X", 1, "T1", is_recommended_ged=True, source_flags=["truncated-title-in-pdf"]),
     row("General Education Optional", [9, 10, 11, 12], "GED Optional", None, "ACT 2111", "Financial and Managerial Accounting", 3, "X", 2, "T3", is_recommended_ged=True),
@@ -744,7 +744,7 @@ def build_datasets() -> tuple[dict[str, Any], dict[str, Any], str]:
         "",
         "### 7. Title Truncations & Embedded OCR Text-Layer Defects",
         *[f"- {msg}" for msg in pdf_check["ocrAnomaliesObserved"]],
-        "- Visually verified short/omitted lab titles in Offering PDF (`CSE 1112`, `CSE 2216`, `CSE 2218`, `CSE 2118`, `CSE 4326`, `MATH 2201`, `SOC 2101`, `IPE 3401`, `CSE 4495`, and `GED 1005` printed simply as `\"Engineering\"`) are kept faithful to the Offering PDF with discrepancy flags.",
+        "- Visually verified short/omitted lab titles in Offering PDF (`CSE 1112`, `CSE 2216`, `CSE 2218`, `CSE 2118`, `CSE 4326`, `MATH 2201`, `SOC 2101`, `IPE 3401`, `CSE 4495`) are kept faithful to the Offering PDF with discrepancy flags; `GED 1005` printed simply as `\"Engineering\"` in the Offering PDF and was corrected to `\"AI Literacy and Prompt Engineering\"`.",
         "",
         "### 8. Exam Timing Note",
         "- Friday exams adjust `T1` (`8:30 AM - 10:30 AM`) and `T2` (`11:00 AM - 1:00 PM`), leaving `T3` unchanged (`2:30 PM - 4:30 PM`). Actual calendar dates/weekdays are intentionally not assigned until the official Spring 2027 dated notice is published.",

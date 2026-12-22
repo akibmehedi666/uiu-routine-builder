@@ -56,7 +56,7 @@ Plus 4 BSDS courses marked `(Only Final Exam)` on the template: `DS 4123`, `DS 4
 ### 7. Title Truncations & Embedded OCR Text-Layer Defects
 - Embedded text layer reads "Trimester 16" on page 3 (visually verified as "Trimester 10").
 - Embedded text layer reads "CSE 4331" in CSE 4121 prerequisite cell (visually verified as "CSE 4531").
-- Visually verified short/omitted lab titles in Offering PDF (`CSE 1112`, `CSE 2216`, `CSE 2218`, `CSE 2118`, `CSE 4326`, `MATH 2201`, `SOC 2101`, `IPE 3401`, `CSE 4495`, and `GED 1005` printed simply as `"Engineering"`) are kept faithful to the Offering PDF with discrepancy flags.
+- Visually verified short/omitted lab titles in Offering PDF (`CSE 1112`, `CSE 2216`, `CSE 2218`, `CSE 2118`, `CSE 4326`, `MATH 2201`, `SOC 2101`, `IPE 3401`, `CSE 4495`) are kept faithful to the Offering PDF with discrepancy flags; `GED 1005` printed simply as `"Engineering"` in the Offering PDF and was corrected to `"AI Literacy and Prompt Engineering"`.
 
 ### 8. Exam Timing Note
 - Friday exams adjust `T1` (`8:30 AM - 10:30 AM`) and `T2` (`11:00 AM - 1:00 PM`), leaving `T3` unchanged (`2:30 PM - 4:30 PM`). Actual calendar dates/weekdays are intentionally not assigned until the official Spring 2027 dated notice is published.
