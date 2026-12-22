@@ -13,6 +13,7 @@ import {
 import Link from 'next/link';
 import { siteConfig } from '../config/site';
 import { PAGE_MAX_W } from '../config/layout';
+import { AnalyticsPrivacyButton } from './GoogleAnalytics';
 
 interface SiteFooterProps {
   className?: string;
@@ -173,6 +174,7 @@ export function SiteFooter({ className = '', onOpenSavedRoutines }: SiteFooterPr
               <span>User Guide</span>
               <ExternalLink className="w-2.5 h-2.5" />
             </a>
+            <AnalyticsPrivacyButton gaId={process.env.NEXT_PUBLIC_GA_ID} />
           </div>
         </div>
       </div>
