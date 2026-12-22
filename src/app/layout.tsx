@@ -1,7 +1,9 @@
+import React, { Suspense } from 'react';
 import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 import { SiteNav } from '../components/SiteNav';
+import { GoogleAnalytics } from '../components/GoogleAnalytics';
 import './globals.css';
 
 const inter = Inter({
@@ -57,6 +59,9 @@ export default function RootLayout({
         <SiteNav />
         {children}
         <Analytics />
+        <Suspense fallback={null}>
+          <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
+        </Suspense>
       </body>
     </html>
   );
