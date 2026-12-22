@@ -1,10 +1,16 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { PAGE_MAX_W } from '../config/layout';
-import { getNavConfig, NAV_ITEMS } from '../config/nav';
+import {
+  FALL_2026_RESOURCE_ITEMS,
+  PRE_ADVISING_NAV_ITEM,
+  PRIMARY_NAV_ITEMS,
+  getNavConfig,
+} from '../config/nav';
+import { PREVIOUS_TRIMESTER_LABEL } from '../config/trimesters';
 import { BrandLogo } from './BrandLogo';
 import { HelpGuideModal } from './Modals';
 import { loadSavedRoutines } from '../utils/savedRoutinesStorage';
@@ -15,16 +21,50 @@ import {
   Keyboard,
   Bookmark,
   ArrowRight,
+  ChevronDown,
 } from 'lucide-react';
 
 export function SiteNav() {
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [resourcesOpen, setResourcesOpen] = useState(false);
   const [savedCount, setSavedCount] = useState<number>(0);
   const [isHelpOpen, setIsHelpOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   const { activeRoute, actions } = getNavConfig(pathname || '/');
+  const isFallResourceActive =
+    activeRoute === 'directory' ||
+    activeRoute === 'faculty-directory' ||
+    activeRoute === 'exams';
+
+  useEffect(() => {
+    setResourcesOpen(false);
+    setMobileOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!resourcesOpen) return;
+
+    const handleClickOutside = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setResourcesOpen(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setResourcesOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [resourcesOpen]);
 
   // Sync saved routines count from localStorage & storage/custom events
   useEffect(() => {
@@ -92,12 +132,12 @@ export function SiteNav() {
           </div>
 
           {/* Center Cell: Exactly Centered Nav Links (Never shifts across pages) */}
-          {/* Nav order: Home, Builder, Course Directory, Faculty Directory, Exams, Pre-Advising */}
+          {/* Nav order: Home, Builder, Fall 2026 Resources (Course Directory, Faculty Directory, Exams), Pre-Advising */}
           <nav
             aria-label="Primary Navigation"
-            className="justify-self-center flex items-center gap-2 lg:gap-4 xl:gap-6 text-[13px] lg:text-sm font-medium whitespace-nowrap"
+            className="justify-self-center flex items-center gap-3 lg:gap-5 xl:gap-7 text-[13px] lg:text-sm font-medium whitespace-nowrap"
           >
-            {NAV_ITEMS.map((item) => {
+            {PRIMARY_NAV_ITEMS.map((item) => {
               const isActive = activeRoute === item.route;
               return (
                 <Link
@@ -113,6 +153,78 @@ export function SiteNav() {
                 </Link>
               );
             })}
+
+            {/* Fall 2026 Resources Dropdown */}
+            <div ref={dropdownRef} className="relative">
+              <button
+                type="button"
+                onClick={() => setResourcesOpen((prev) => !prev)}
+                aria-expanded={resourcesOpen}
+                aria-haspopup="menu"
+                className={`py-1 border-b-2 transition-colors inline-flex items-center gap-1 cursor-pointer ${
+                  isFallResourceActive
+                    ? 'border-orange-500 font-semibold text-orange-600'
+                    : 'border-transparent text-text-secondary hover:text-orange-600'
+                }`}
+              >
+                <span>Fall 2026 Resources</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-150 ${
+                    resourcesOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+
+              {resourcesOpen && (
+                <div
+                  role="menu"
+                  aria-label="Fall 2026 Resources"
+                  className="absolute left-0 top-full mt-2 w-60 rounded-card bg-surface border border-app-border shadow-warm p-1.5 z-50"
+                >
+                  <div className="px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-text-muted border-b border-app-border/70 mb-1">
+                    {PREVIOUS_TRIMESTER_LABEL}
+                  </div>
+                  {FALL_2026_RESOURCE_ITEMS.map((item) => {
+                    const isActive = activeRoute === item.route;
+                    return (
+                      <Link
+                        key={item.route}
+                        href={item.href}
+                        role="menuitem"
+                        onClick={() => setResourcesOpen(false)}
+                        className={`flex items-center justify-between px-2.5 py-2 rounded-btn text-xs transition-colors ${
+                          isActive
+                            ? 'bg-orange-50 text-orange-600 font-semibold'
+                            : 'text-text-secondary hover:bg-subtle hover:text-text-primary font-medium'
+                        }`}
+                      >
+                        <span>{item.label}</span>
+                        {isActive && (
+                          <span className="w-1.5 h-1.5 rounded-full bg-orange-500" />
+                        )}
+                      </Link>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* Pre-Advising (Spring 2027) */}
+            <Link
+              href={PRE_ADVISING_NAV_ITEM.href}
+              className={`py-1 border-b-2 transition-colors inline-flex items-center gap-1.5 ${
+                activeRoute === PRE_ADVISING_NAV_ITEM.route
+                  ? 'border-orange-500 font-semibold text-orange-600'
+                  : 'border-transparent text-text-secondary hover:text-orange-600'
+              }`}
+            >
+              <span>{PRE_ADVISING_NAV_ITEM.label}</span>
+              {PRE_ADVISING_NAV_ITEM.badge && (
+                <span className="px-1.5 py-0.5 rounded-chip bg-orange-50 text-orange-600 border border-orange-200 text-[11px] font-semibold leading-none">
+                  {PRE_ADVISING_NAV_ITEM.badge}
+                </span>
+              )}
+            </Link>
           </nav>
 
           {/* Right Cell: Route-Driven Actions */}
@@ -226,15 +338,15 @@ export function SiteNav() {
 
         {/* Mobile Drawer */}
         {mobileOpen && (
-          <div className="md:hidden bg-surface border-b border-app-border px-4 py-2 space-y-1 text-sm">
-            {NAV_ITEMS.map((item) => {
+          <div className="md:hidden bg-surface border-b border-app-border px-4 py-2.5 space-y-1.5 text-sm">
+            {PRIMARY_NAV_ITEMS.map((item) => {
               const isActive = activeRoute === item.route;
               return (
                 <Link
                   key={item.route}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`min-h-[44px] flex items-center px-3 rounded-lg font-medium transition-colors ${
+                  className={`min-h-[44px] flex items-center px-3 rounded-btn font-medium transition-colors ${
                     isActive
                       ? 'text-orange-600 font-bold bg-orange-50'
                       : 'text-text-secondary hover:bg-subtle'
@@ -244,6 +356,46 @@ export function SiteNav() {
                 </Link>
               );
             })}
+
+            <Link
+              href={PRE_ADVISING_NAV_ITEM.href}
+              onClick={() => setMobileOpen(false)}
+              className={`min-h-[44px] flex items-center justify-between px-3 rounded-btn font-medium transition-colors ${
+                activeRoute === PRE_ADVISING_NAV_ITEM.route
+                  ? 'text-orange-600 font-bold bg-orange-50'
+                  : 'text-text-secondary hover:bg-subtle'
+              }`}
+            >
+              <span>{PRE_ADVISING_NAV_ITEM.label}</span>
+              {PRE_ADVISING_NAV_ITEM.badge && (
+                <span className="px-2 py-0.5 rounded-chip bg-orange-50 text-orange-600 border border-orange-200 text-[11px] font-semibold">
+                  {PRE_ADVISING_NAV_ITEM.badge}
+                </span>
+              )}
+            </Link>
+
+            <div className="pt-1.5 border-t border-app-border space-y-1">
+              <div className="px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-text-muted">
+                Fall 2026 Resources · Previous trimester
+              </div>
+              {FALL_2026_RESOURCE_ITEMS.map((item) => {
+                const isActive = activeRoute === item.route;
+                return (
+                  <Link
+                    key={item.route}
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={`min-h-[44px] flex items-center px-3 rounded-btn font-medium transition-colors ${
+                      isActive
+                        ? 'text-orange-600 font-bold bg-orange-50'
+                        : 'text-text-secondary hover:bg-subtle'
+                    }`}
+                  >
+                    {item.mobileLabel || item.label}
+                  </Link>
+                );
+              })}
+            </div>
 
             <div className="pt-2 border-t border-app-border space-y-1">
               <button

@@ -64,7 +64,7 @@ export const siteConfig: SiteConfig = {
     label: 'Report a wrong section / feedback',
     url: 'https://github.com/akibmehedi666/uiu-routine-builder/issues',
   },
-  disclaimer: `Unofficial student project, not affiliated with UIU. Updated ${DATA_UPDATED} (${DATA_NOTE}). Confirm sections in UCAM before registering.`,
+  disclaimer: `Unofficial student project, not affiliated with UIU. Fall 2026 reference data updated ${DATA_UPDATED} (${DATA_NOTE}). Confirm sections in UCAM before registering.`,
   copyright: '© 2026',
   links: {
     routineBuilder: '/builder',

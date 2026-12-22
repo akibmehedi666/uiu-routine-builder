@@ -30,6 +30,7 @@ import {
 import sectionsJson from '../../../data/sections.json';
 import coursesJson from '../../../data/courses.json';
 import { UpdatedSectionBadge } from '../../components/UpdatedSectionBadge';
+import { PREVIOUS_TRIMESTER_LABEL } from '../../config/trimesters';
 import { Course, Day, DAYS_LIST, Meeting, Section, SolveRequest } from '../../types';
 import {
   buildCourseDirectory,
@@ -585,10 +586,13 @@ function CourseDirectoryContent() {
       <div className="border-b border-app-border bg-surface">
         <div className={`${PAGE_MAX_W} mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3`}>
           <div>
-            <div className="flex items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2.5">
               <h1 className="text-24 sm:text-[28px] font-bold text-text-primary tracking-tight">
                 Course Directory
               </h1>
+              <span className="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200 text-xs font-semibold">
+                {PREVIOUS_TRIMESTER_LABEL}
+              </span>
               <span className="px-2.5 py-0.5 rounded-full bg-orange-50 text-orange-600 border border-orange-200 text-xs font-bold">
                 {courseDirectory.length} courses
               </span>

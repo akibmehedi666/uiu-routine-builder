@@ -35,6 +35,7 @@ import { PAGE_MAX_W } from '../../config/layout';
 import { SiteFooter } from '../../components/SiteFooter';
 import { UpdatedSectionBadge } from '../../components/UpdatedSectionBadge';
 import { DATA_UPDATED, DATA_NOTE } from '../../config/site';
+import { PREVIOUS_TRIMESTER_LABEL } from '../../config/trimesters';
 import {
   getAllFacultyStats,
   getTBASections,
@@ -321,6 +322,9 @@ function FacultyDirectoryContent() {
               <h1 className="text-[28px] font-bold text-text-primary tracking-tight">
                 Faculty Directory
               </h1>
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200">
+                {PREVIOUS_TRIMESTER_LABEL}
+              </span>
               <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-orange-100 text-orange-900 border border-orange-200">
                 {allFaculty.length} faculty
               </span>

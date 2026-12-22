@@ -28,9 +28,6 @@ export function BrandLogo({ size = 'md', className = '', showText = false }: Bra
             <span className="text-base font-semibold text-text-primary tracking-tight truncate">
               Routine Builder
             </span>
-            <span className="hidden sm:inline-block px-2 py-0.5 text-xs font-semibold rounded-full bg-orange-50 text-orange-600 border border-orange-200 shrink-0">
-              Fall 2026
-            </span>
           </div>
           <p className="text-xs text-text-muted hidden sm:block truncate">
             Dept. of CSE &amp; Data Science
