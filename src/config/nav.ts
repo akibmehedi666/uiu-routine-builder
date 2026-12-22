@@ -10,15 +10,31 @@ export interface NavItem {
   href: string;
   label: string;
   mobileLabel?: string;
+  badge?: string;
 }
 
-export const NAV_ITEMS: NavItem[] = [
+export const PRIMARY_NAV_ITEMS: NavItem[] = [
   { route: 'home', href: '/', label: 'Home' },
   { route: 'builder', href: '/builder', label: 'Builder', mobileLabel: 'Routine Builder' },
+];
+
+export const FALL_2026_RESOURCE_ITEMS: NavItem[] = [
   { route: 'directory', href: '/faculty', label: 'Course Directory' },
   { route: 'faculty-directory', href: '/faculty-directory', label: 'Faculty Directory' },
   { route: 'exams', href: '/exams', label: 'Exams' },
-  { route: 'pre-advising', href: '/pre-advising', label: 'Pre-Advising' },
+];
+
+export const PRE_ADVISING_NAV_ITEM: NavItem = {
+  route: 'pre-advising',
+  href: '/pre-advising',
+  label: 'Pre-Advising',
+  badge: 'Spring 2027',
+};
+
+export const NAV_ITEMS: NavItem[] = [
+  ...PRIMARY_NAV_ITEMS,
+  ...FALL_2026_RESOURCE_ITEMS,
+  PRE_ADVISING_NAV_ITEM,
 ];
 
 export interface NavActionConfig {

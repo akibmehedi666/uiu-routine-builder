@@ -8,6 +8,7 @@ import sectionsJson from '../../../data/sections.json';
 import { Course, Section, SolveRequest } from '../../types';
 import { PAGE_MAX_W } from '../../config/layout';
 import { EXAMS_UPDATED } from '../../config/site';
+import { PREVIOUS_TRIMESTER_LABEL } from '../../config/trimesters';
 import { SiteFooter } from '../../components/SiteFooter';
 import { useExams } from '../../hooks/useExams';
 import {
@@ -484,6 +485,9 @@ function ExamsPageContent() {
             <h1 className="text-[28px] font-bold text-text-primary tracking-tight">
               Exam Schedule
             </h1>
+            <span className="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200 text-xs font-semibold">
+              {PREVIOUS_TRIMESTER_LABEL}
+            </span>
             {allUniqueExams.length > 0 && (
               <span className="px-2.5 py-0.5 rounded-full bg-orange-50 text-orange-700 border border-orange-200 text-xs font-bold">
                 {totalCounts.examCount} exams

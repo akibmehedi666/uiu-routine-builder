@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState, useCallback, useRef, useMemo } from 'react';
+import Link from 'next/link';
 import sectionsJson from '../../../data/sections.json';
 import coursesJson from '../../../data/courses.json';
 import facultyJson from '../../../data/faculty.json';
@@ -65,6 +66,14 @@ import {
 import { useExams } from '../../hooks/useExams';
 import { detectExamClashes, isExamExemptCourse } from '../../lib/exams';
 import { RoutineExamsView } from '../../components/RoutineExamsView';
+import { Spring2027ComingSoon } from '../../components/Spring2027ComingSoon';
+import {
+  BUILDER_TRIMESTERS,
+  BuilderTrimesterId,
+  DEFAULT_BUILDER_TRIMESTER,
+  FALL_2026_BUILDER_NOTICE,
+  parseBuilderTrimesterParam,
+} from '../../config/trimesters';
 
 const rawSectionsList = sectionsJson as unknown as Section[];
 const droppedSectionIdSet = new Set(
@@ -81,6 +90,10 @@ interface SavedFavorite {
 }
 
 export default function BuilderPage() {
+  const [activeTrimester, setActiveTrimester] = useState<BuilderTrimesterId>(
+    DEFAULT_BUILDER_TRIMESTER
+  );
+
   // Manual course schedule state (e.g. FYDP)
   const [manualSchedules, setManualSchedules] = useState<Record<string, ManualScheduleInput>>({});
   const [isManualModalOpen, setIsManualModalOpen] = useState(false);
@@ -234,6 +247,21 @@ export default function BuilderPage() {
       let fromUrl: Partial<SolveRequest> = {};
       if (window.location.search) {
         const urlParams = new URLSearchParams(window.location.search);
+        const explicitTrimester = parseBuilderTrimesterParam(urlParams.get('trimester'));
+        const hasFall2026Params =
+          urlParams.has('courses') ||
+          urlParams.has('sr') ||
+          urlParams.has('saved_routine') ||
+          urlParams.get('saved') === 'true' ||
+          urlParams.has('course') ||
+          urlParams.get('seed_demo') === 'true';
+
+        if (explicitTrimester) {
+          setActiveTrimester(explicitTrimester);
+        } else if (hasFall2026Params) {
+          setActiveTrimester('fall-2026');
+        }
+
         const openCourse = urlParams.get('course');
         if (openCourse) {
           setExplorerCourseCode(openCourse);
@@ -542,6 +570,17 @@ export default function BuilderPage() {
     if (!hasInitialized.current) return;
     if (typeof window === 'undefined') return;
 
+    if (activeTrimester !== 'fall-2026') {
+      const targetUrl =
+        window.location.search && window.location.pathname
+          ? window.location.pathname
+          : undefined;
+      if (targetUrl) {
+        window.history.replaceState(null, '', targetUrl);
+      }
+      return;
+    }
+
     try {
       sessionStorage.setItem('uiu_routine_builder_state', JSON.stringify(request));
       localStorage.setItem('uiu_routine_builder_state', JSON.stringify(request));
@@ -551,6 +590,7 @@ export default function BuilderPage() {
 
     const baseParams = serializeToParams(request);
     const params = new URLSearchParams(baseParams);
+    params.set('trimester', 'fall-2026');
 
     if (explorerCourseCode) {
       params.set('course', explorerCourseCode);
@@ -569,7 +609,7 @@ export default function BuilderPage() {
       : window.location.pathname;
 
     window.history.replaceState(null, '', newRelativePath);
-  }, [request, explorerCourseCode, manualSchedules]);
+  }, [activeTrimester, request, explorerCourseCode, manualSchedules]);
 
   // Check if any fixed course in selectedCourses is unselected (no section chosen yet)
   const hasUnselectedFixedCourse = useMemo(() => {
@@ -594,9 +634,9 @@ export default function BuilderPage() {
     };
   }, [request, effectiveSections]);
 
-  // Trigger solve on debounced request changes
+  // Trigger solve on debounced request changes (strictly only for Fall 2026 dataset)
   useEffect(() => {
-    if (effectiveSolveRequest.selectedCourses.length === 0) {
+    if (activeTrimester !== 'fall-2026' || effectiveSolveRequest.selectedCourses.length === 0) {
       cancel();
       return;
     }
@@ -606,7 +646,7 @@ export default function BuilderPage() {
     }, 120);
 
     return () => clearTimeout(timer);
-  }, [effectiveSolveRequest, solve, cancel, effectiveSections]);
+  }, [activeTrimester, effectiveSolveRequest, solve, cancel, effectiveSections]);
 
   // Compute active fixed or manual sections for clash detection
   const activeFixedOrManualSections = useMemo(() => {
@@ -1288,9 +1328,70 @@ export default function BuilderPage() {
         </div>
       )}
 
+      {/* Modular Trimester Switcher Header Band */}
+      <div className="border-b border-app-border bg-surface">
+        <div className={`${PAGE_MAX_W} mx-auto px-4 sm:px-6 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5`}>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="text-xs font-semibold text-text-muted">Trimester:</span>
+            <div
+              role="group"
+              aria-label="Builder trimester selector"
+              className="inline-flex items-center p-1 rounded-card bg-page border border-app-border gap-1"
+            >
+              {BUILDER_TRIMESTERS.map((trim) => {
+                const isSelected = activeTrimester === trim.id;
+                return (
+                  <button
+                    key={trim.id}
+                    type="button"
+                    onClick={() => setActiveTrimester(trim.id)}
+                    aria-pressed={isSelected}
+                    className={`min-h-[36px] px-3 py-1 rounded-btn text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+                      isSelected
+                        ? 'bg-orange-500 text-white shadow-2xs'
+                        : 'text-text-secondary hover:text-text-primary hover:bg-subtle'
+                    }`}
+                  >
+                    <span>{trim.label}</span>
+                    <span
+                      className={`px-1.5 py-0.5 rounded-chip text-[11px] font-semibold leading-none ${
+                        isSelected
+                          ? 'bg-white/20 text-white'
+                          : 'bg-surface border border-app-border text-text-muted'
+                      }`}
+                    >
+                      {trim.statusBadge}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {activeTrimester === 'fall-2026' ? (
+            <div className="inline-flex items-center gap-2 text-xs text-amber-900 bg-amber-50 border border-amber-200 px-3 py-1 rounded-chip self-start sm:self-auto">
+              <AlertTriangle className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+              <span className="font-medium">{FALL_2026_BUILDER_NOTICE}</span>
+            </div>
+          ) : (
+            <Link
+              href="/pre-advising"
+              className="text-xs font-semibold text-orange-600 hover:text-orange-600/80 inline-flex items-center gap-1 self-start sm:self-auto"
+            >
+              <span>Spring 2027 Pre-Advising is open</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          )}
+        </div>
+      </div>
+
       {/* 2. Main Workspace Layout */}
-      <main className={`flex-1 ${PAGE_MAX_W} w-full mx-auto px-4 sm:px-6 py-4 pb-[calc(56px+env(safe-area-inset-bottom,0px)+16px)] lg:pb-4 grid grid-cols-1 lg:grid-cols-[minmax(340px,400px)_1fr] gap-5 items-start`}>
+      <main className={`flex-1 ${PAGE_MAX_W} w-full mx-auto px-4 sm:px-6 py-4 pb-[calc(56px+env(safe-area-inset-bottom,0px)+16px)] lg:pb-4`}>
         <h1 className="sr-only">UIU Routine Builder</h1>
+        {activeTrimester !== 'fall-2026' ? (
+          <Spring2027ComingSoon onSwitchToFall2026={() => setActiveTrimester('fall-2026')} />
+        ) : (
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(340px,400px)_1fr] gap-5 items-start">
         {/* Left Sidebar: Course & Faculty Selector */}
         <div className={mobileTab === 'results' ? 'hidden lg:block' : 'block'}>
           <CourseSelector
@@ -1621,9 +1722,12 @@ export default function BuilderPage() {
             </>
           )}
         </div>
+          </div>
+        )}
       </main>
 
       {/* Sticky Bottom Tab Bar (Phones & Small Tablets < 1024px) */}
+      {activeTrimester === 'fall-2026' && (
       <nav
         aria-label="Mobile workspace navigation"
         className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white border-t border-app-border shadow-warm"
@@ -1706,6 +1810,7 @@ export default function BuilderPage() {
           </button>
         </div>
       </nav>
+      )}
 
       {/* Footer */}
       <SiteFooter onOpenSavedRoutines={() => setIsSavedDrawerOpen(true)} />
@@ -1768,13 +1873,18 @@ export default function BuilderPage() {
         savedRoutines={savedRoutines}
         liveSections={effectiveSections}
         onOpenRoutine={(routine) => {
+          setActiveTrimester('fall-2026');
           setViewingSavedRoutine(routine);
           setIsSharedViewing(false);
           setComparingSavedRoutines(null);
           setMobileTab('results');
         }}
-        onLoadSettings={handleLoadSettings}
+        onLoadSettings={(inputs) => {
+          setActiveTrimester('fall-2026');
+          handleLoadSettings(inputs);
+        }}
         onCompareRoutines={(routines) => {
+          setActiveTrimester('fall-2026');
           setComparingSavedRoutines(routines);
           setMobileTab('results');
         }}

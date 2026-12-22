@@ -22,8 +22,8 @@ import { SiteFooter } from './SiteFooter';
 import { DAYS_LIST } from '../types';
 import { LANDING_COURSE_EXPLORER, LANDING_SCHEDULE_PREVIEW, LANDING_STATS } from '../lib/landingData';
 import { DATA_UPDATED, DATA_NOTE } from '../config/site';
+import { PREVIOUS_TRIMESTER_LABEL } from '../config/trimesters';
 
-import { NoticeBanner } from './NoticeBanner';
 import type { NoticeData } from '../lib/noticeCourses';
 
 // Live metadata numbers directly from extracted datasets
@@ -67,15 +67,31 @@ export function LandingContent({ noticeData }: LandingContentProps = {}) {
     },
     {
       q: 'What is the data source and when was it updated?',
-      a: `Data is extracted from the official Fall 2026 class routine and faculty assignment PDF published by the Dept. of CSE, United International University (${STATS.sections} sections across ${STATS.programs}), updated ${DATA_UPDATED} (${DATA_NOTE}).`,
+      a: `Fall 2026 routine builder, directory, and exam pages use the previous trimester's official Dept. of CSE data (${STATS.sections} active sections across ${STATS.programs}, updated ${DATA_UPDATED} · ${DATA_NOTE}) for reference. Spring 2027 Pre-Advising uses the Spring 2027 offering and exam template documents until the official Spring 2027 class routine is published.`,
     },
   ];
 
   return (
     <div className="min-h-screen bg-page text-text-primary selection:bg-orange-500 selection:text-white flex flex-col">
-      {/* <!-- TEMP NOTICE START --> */}
-      <NoticeBanner noticeData={noticeData} />
-      {/* <!-- TEMP NOTICE END --> */}
+      {/* Clickable Spring 2027 Pre-Advising Announcement Banner */}
+      <Link
+        href="/pre-advising"
+        className="block w-full bg-orange-50 border-b border-orange-200 hover:bg-orange-100/70 transition-colors px-4 py-2.5 text-center"
+      >
+        <div className={`${PAGE_MAX_W} mx-auto flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs sm:text-sm`}>
+          <span className="font-bold text-orange-700">
+            Spring 2027 Pre-Advising is now available!
+          </span>
+          <span className="text-text-secondary">
+            Explore course offerings, prerequisites and check exam clashes.
+          </span>
+          <span className="inline-flex items-center gap-1 font-semibold text-orange-600">
+            <span>Open Pre-Advising</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </span>
+        </div>
+      </Link>
+
       {/* 1. Hero Section */}
       <section className="relative overflow-hidden pt-12 pb-16 md:pt-16 md:pb-24 bg-page">
         {/* Soft orange radial background glow */}
@@ -88,7 +104,7 @@ export function LandingContent({ noticeData }: LandingContentProps = {}) {
           {/* Term pill */}
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-chip bg-orange-50 text-orange-600 border border-orange-200 text-xs font-semibold mb-6 shadow-2xs">
             <Sparkles className="w-3.5 h-3.5 text-orange-500" />
-            <span>Updated for Fall 2026 Trimester</span>
+            <span>UIU Routine Builder · Preparing for Spring 2027</span>
           </div>
 
           <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-text-primary tracking-tight max-w-4xl mx-auto leading-tight">
@@ -96,7 +112,7 @@ export function LandingContent({ noticeData }: LandingContentProps = {}) {
           </h1>
 
           <p className="mt-4 sm:mt-5 text-base sm:text-lg text-text-secondary max-w-2xl mx-auto leading-relaxed">
-            Pick your courses, set your faculty and time preferences, and get the best possible Fall 2026 routine, ready to copy into UCAM.
+            Pick your courses, set faculty and time preferences, and generate optimal routines ready for UCAM. The Spring 2027 Routine Builder will become available after the official class routine is published — Fall 2026 remains available for reference.
           </p>
 
           {/* Action CTAs: Full-width on phone (min-h 48px), neatly arranged on desktop */}
@@ -108,37 +124,20 @@ export function LandingContent({ noticeData }: LandingContentProps = {}) {
               <span>Start building</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
-            <a
-              href="#how-it-works"
-              className="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-btn bg-surface hover:bg-subtle text-text-primary font-semibold border border-app-border shadow-xs flex items-center justify-center text-base transition-colors hover:border-orange-300"
+            <Link
+              href="/pre-advising"
+              className="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-btn bg-surface hover:bg-subtle text-text-primary font-semibold border border-app-border shadow-xs flex items-center justify-center gap-2 text-base transition-colors hover:border-orange-300"
             >
-              See how it works
-            </a>
-          </div>
-
-          {/* Compact Spring 2027 Pre-Advising announcement CTA */}
-          <div className="mt-5 max-w-2xl mx-auto">
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-4 py-3 rounded-card bg-orange-50/80 border border-orange-200 shadow-2xs text-left">
-              <div className="flex items-start sm:items-center gap-2.5 min-w-0">
-                <span className="px-2 py-0.5 rounded-chip bg-orange-500 text-white text-[11px] font-semibold shrink-0 uppercase tracking-wider">
-                  Spring 2027
-                </span>
-                <p className="text-sm text-text-primary font-medium">
-                  Pre-Advising Planner is live — check prerequisites &amp; Mid/Final exam clashes early.
-                </p>
-              </div>
-              <Link
-                href="/pre-advising"
-                className="w-full sm:w-auto min-h-[40px] px-3.5 py-2 rounded-btn bg-surface hover:bg-orange-50 text-orange-600 border border-orange-200 hover:border-orange-300 font-semibold text-sm inline-flex items-center justify-center gap-1.5 transition-colors shrink-0 whitespace-nowrap"
-              >
-                <span>Open Pre-Advising</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
+              <span>Spring 2027 Pre-Advising</span>
+              <ArrowRight className="w-4 h-4 text-orange-500" />
+            </Link>
           </div>
 
           {/* Live numbers trust strip: Clean 2x2 grid on mobile, flex strip on tablet/desktop */}
-          <div className="mt-8 sm:mt-10 max-w-md sm:max-w-none mx-auto">
+          <div className="mt-8 sm:mt-10 max-w-md sm:max-w-none mx-auto space-y-1.5">
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-text-muted">
+              {PREVIOUS_TRIMESTER_LABEL} Statistics
+            </div>
             <div className="grid grid-cols-2 sm:inline-flex sm:flex-wrap items-center justify-center gap-2 sm:gap-3 py-2 px-3 sm:px-4 rounded-card sm:rounded-chip bg-surface border border-app-border shadow-2xs text-xs sm:text-sm text-text-secondary font-medium">
               <span className="text-text-primary font-bold text-center sm:text-left py-1 sm:py-0">{STATS.sections} sections</span>
               <span className="hidden sm:inline text-border-strong">•</span>
@@ -157,7 +156,7 @@ export function LandingContent({ noticeData }: LandingContentProps = {}) {
                 <span className="w-3 h-3 rounded-full bg-orange-500 inline-block shrink-0" />
                 <span className="font-bold text-text-primary">Sample Optimal Schedule Preview</span>
                 <span className="px-2 py-0.5 rounded bg-orange-50 text-orange-700 border border-orange-200 font-semibold text-[11px]">
-                  Example from Fall 2026 data
+                  Fall 2026 data (Previous trimester)
                 </span>
               </div>
               <span className="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold text-[11px] shrink-0 font-mono">
@@ -396,6 +395,9 @@ export function LandingContent({ noticeData }: LandingContentProps = {}) {
                     </span>
                     <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-subtle text-text-secondary border border-app-border">
                       {LANDING_COURSE_EXPLORER.program}
+                    </span>
+                    <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+                      Fall 2026 sample
                     </span>
                   </div>
                   <div className="text-xs text-text-muted mt-0.5">
