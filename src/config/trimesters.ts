@@ -35,7 +35,8 @@ export const BUILDER_TRIMESTERS: BuilderTrimesterConfig[] = [
 export const DEFAULT_BUILDER_TRIMESTER: BuilderTrimesterId = 'spring-2027';
 
 export const PREVIOUS_TRIMESTER_LABEL = 'Fall 2026 — Previous trimester';
-export const FALL_2026_BUILDER_NOTICE = 'Previous trimester data — available for reference.';
+export const FALL_2026_BUILDER_NOTICE =
+  'Fall 2026 — Previous trimester data. Spring 2027 routine coming soon.';
 
 export function parseBuilderTrimesterParam(
   raw: string | null | undefined

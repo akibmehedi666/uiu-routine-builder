@@ -24,7 +24,9 @@ describe('Spring 2027 Trimester Transition Configuration', () => {
     expect(fall).toBeDefined();
     expect(fall?.routineAvailable).toBe(true);
     expect(PREVIOUS_TRIMESTER_LABEL).toBe('Fall 2026 — Previous trimester');
-    expect(FALL_2026_BUILDER_NOTICE).toBe('Previous trimester data — available for reference.');
+    expect(FALL_2026_BUILDER_NOTICE).toBe(
+      'Fall 2026 — Previous trimester data. Spring 2027 routine coming soon.'
+    );
   });
 
   it('parses valid trimester query parameters and rejects unknown values', () => {

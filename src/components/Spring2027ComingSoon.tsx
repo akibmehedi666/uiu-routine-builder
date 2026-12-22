@@ -25,7 +25,7 @@ export function Spring2027ComingSoon({
           </span>
 
           <h2 className="text-[24px] sm:text-[28px] font-bold text-text-primary tracking-tight">
-            Spring 2027 routine coming soon
+            Routine coming soon
           </h2>
 
           <p className="text-sm text-text-secondary max-w-lg mx-auto leading-relaxed">
