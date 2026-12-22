@@ -344,6 +344,57 @@ TEMPLATE_ONLY_METADATA: dict[str, dict[str, Any]] = {
     "CSE 4399": {"title": "Special Topic / Elective (Exam Template Only)", "credits": None, "category": "Template Only"},
 }
 
+HISTORICAL_SUPPLEMENT_COURSES: list[dict[str, Any]] = [
+    {
+        "code": "CSE 4891",
+        "aliases": [],
+        "title": "Data Mining",
+        "credits": 3,
+        "recommendedTrimester": 10,
+        "offeredTrimesters": [10, 11, 12],
+        "categories": ["Elective"],
+        "majors": ["AI and Data Science", "Business System Engineering"],
+        "prerequisiteCourses": ["CSE 4889", "CSE 3811"],
+        "prerequisitesByMajor": [
+            {"major": "AI and Data Science", "courses": ["CSE 4889"]},
+            {"major": "Business System Engineering", "courses": ["CSE 3811"]},
+        ],
+        "minCredits": None,
+        "prerequisiteRaw": "CSE 4889 (AI and Data Science); CSE 3811 (Business System Engineering) [Fall 2026 historical]",
+        "isLab": False,
+        "isFydp": False,
+        "isRecommendedGed": False,
+        "alternativeTrimester": False,
+        "programs": ["BSCSE"],
+        "prerequisiteCoverage": "complete",
+        "inOfferingPdf": False,
+        "inExamTemplate": False,
+        "offeringExamDay": None,
+        "offeringExamSlot": None,
+        "examDay": 7,
+        "examSlot": "T1",
+        "examApplicability": "mid-and-final",
+        "isHistoricalFallback": True,
+        "historicalSource": "Fall 2026 course offering PDF (pages 4-5)",
+        "examScheduleConfirmed": False,
+        "discrepancies": ["not-officially-offered-spring27-fall26-historical-data"],
+        "appearances": [
+            {
+                "group": "Elective (Fall 2026 historical)",
+                "category": "Elective",
+                "major": "AI and Data Science",
+                "trimesters": [10, 11, 12],
+            },
+            {
+                "group": "Elective (Fall 2026 historical)",
+                "category": "Elective",
+                "major": "Business System Engineering",
+                "trimesters": [10, 11, 12],
+            },
+        ],
+    }
+]
+
 
 def parse_prerequisite(raw: str) -> dict[str, Any]:
     cleaned = raw.strip()
@@ -590,6 +641,11 @@ def build_datasets() -> tuple[dict[str, Any], dict[str, Any], str]:
                 "appearances": [],
             }
 
+    # Add Fall 2026 historical supplements (clearly flagged as unconfirmed for Spring 2027)
+    for hist in HISTORICAL_SUPPLEMENT_COURSES:
+        if hist["code"] not in course_map:
+            course_map[hist["code"]] = hist
+
     courses_list = list(course_map.values())
 
     courses_payload = {
@@ -608,6 +664,7 @@ def build_datasets() -> tuple[dict[str, Any], dict[str, Any], str]:
             "offeringDeduplicatedCourses": sum(1 for c in courses_list if c["inOfferingPdf"]),
             "templateOnlyBscseCourses": len(template_bscse_missing_from_offering),
             "bsdsExamOnlyCourses": len(bsds_exam_only_codes),
+            "historicalSupplementCourses": sum(1 for c in courses_list if c.get("isHistoricalFallback")),
             "totalCatalogEntries": len(courses_list),
         },
         "placeholderSlots": PLACEHOLDER_SLOTS,
@@ -691,6 +748,9 @@ def build_datasets() -> tuple[dict[str, Any], dict[str, Any], str]:
         "",
         "### 8. Exam Timing Note",
         "- Friday exams adjust `T1` (`8:30 AM - 10:30 AM`) and `T2` (`11:00 AM - 1:00 PM`), leaving `T3` unchanged (`2:30 PM - 4:30 PM`). Actual calendar dates/weekdays are intentionally not assigned until the official Spring 2027 dated notice is published.",
+        "",
+        "### 9. Historical Supplement (Not Officially in Spring 2027 Offering PDF)",
+        "- `CSE 4891` (*Data Mining*, 3 credits, Elective for `AI and Data Science` & `Business System Engineering`) is included from Fall 2026 offering records (pages 4-5) with historical major-specific prerequisites (`CSE 4889` for AI and Data Science; `CSE 3811` for Business System Engineering) and Fall 2026 exam slot (`Day 7`, `T1`). It is labeled `Not officially offered yet — based on Fall 2026 data` (`examScheduleConfirmed: false`), and any resulting exam overlaps are shown strictly as potential clashes.",
     ]
 
     return courses_payload, exams_payload, "\n".join(audit_lines) + "\n"

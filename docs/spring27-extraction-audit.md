@@ -60,3 +60,6 @@ Plus 4 BSDS courses marked `(Only Final Exam)` on the template: `DS 4123`, `DS 4
 
 ### 8. Exam Timing Note
 - Friday exams adjust `T1` (`8:30 AM - 10:30 AM`) and `T2` (`11:00 AM - 1:00 PM`), leaving `T3` unchanged (`2:30 PM - 4:30 PM`). Actual calendar dates/weekdays are intentionally not assigned until the official Spring 2027 dated notice is published.
+
+### 9. Historical Supplement (Not Officially in Spring 2027 Offering PDF)
+- `CSE 4891` (*Data Mining*, 3 credits, Elective for `AI and Data Science` & `Business System Engineering`) is included from Fall 2026 offering records (pages 4-5) with historical major-specific prerequisites (`CSE 4889` for AI and Data Science; `CSE 3811` for Business System Engineering) and Fall 2026 exam slot (`Day 7`, `T1`). It is labeled `Not officially offered yet — based on Fall 2026 data` (`examScheduleConfirmed: false`), and any resulting exam overlaps are shown strictly as potential clashes.

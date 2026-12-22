@@ -7,20 +7,27 @@ import {
   compareCourseCodes,
   searchSpring27Courses,
 } from '../../../lib/preAdvising';
-import { AlertTriangle, ArrowRight, GitBranch, Search, X } from 'lucide-react';
+import { AlertTriangle, ArrowRight, Check, GitBranch, Plus, Search, X } from 'lucide-react';
 
 interface PrerequisitesTabProps {
   allCourses: Spring27Course[];
   relations: Map<string, PrerequisiteRelation>;
   focusedCode?: string | null;
+  selectedCodes?: string[];
+  onAddCourse?: (code: string) => void;
+  onRemoveCourse?: (code: string) => void;
 }
 
 export function PrerequisitesTab({
   allCourses,
   relations,
   focusedCode,
+  selectedCodes = [],
+  onAddCourse,
+  onRemoveCourse,
 }: PrerequisitesTabProps) {
   const [query, setQuery] = useState(focusedCode || '');
+  const selectedSet = useMemo(() => new Set(selectedCodes), [selectedCodes]);
 
   useEffect(() => {
     if (focusedCode) {
@@ -34,7 +41,7 @@ export function PrerequisitesTab({
     const matches = searchSpring27Courses(allCourses, query).map((m) => m.course);
     if (!query.trim()) {
       return matches
-        .filter((c) => c.inOfferingPdf)
+        .filter((c) => c.inOfferingPdf || c.isHistoricalFallback)
         .sort((a, b) => compareCourseCodes(a.code, b.code));
     }
     return matches;
@@ -114,14 +121,49 @@ export function PrerequisitesTab({
                         Trim {course.recommendedTrimester}
                       </span>
                     )}
+                    {course.isHistoricalFallback && (
+                      <span className="px-2 py-0.5 rounded-chip bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">
+                        Not officially offered yet — based on Fall 2026 data
+                      </span>
+                    )}
                   </div>
 
-                  {rel.hasSelfPrerequisite && (
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-chip bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">
-                      <AlertTriangle className="w-3 h-3" />
-                      Source PDF lists {course.code} as own prereq
-                    </span>
-                  )}
+                  <div className="flex flex-wrap items-center gap-2">
+                    {rel.hasSelfPrerequisite && (
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-chip bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold">
+                        <AlertTriangle className="w-3 h-3" />
+                        Source PDF lists {course.code} as own prereq
+                      </span>
+                    )}
+
+                    {onAddCourse && onRemoveCourse && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          selectedSet.has(course.code)
+                            ? onRemoveCourse(course.code)
+                            : onAddCourse(course.code)
+                        }
+                        className={`min-h-[36px] px-3 rounded-btn text-xs font-semibold inline-flex items-center gap-1 transition-colors ${
+                          selectedSet.has(course.code)
+                            ? 'bg-orange-500 hover:bg-orange-600 text-white'
+                            : 'bg-surface hover:bg-orange-50 text-orange-600 border border-orange-200 hover:border-orange-300'
+                        }`}
+                      >
+                        {selectedSet.has(course.code) ? (
+                          <>
+                            <Check className="w-3.5 h-3.5" />
+                            <span>Added</span>
+                          </>
+                        ) : (
+                          <>
+                            <Plus className="w-3.5 h-3.5" />
+                            <span>Add to plan</span>
+                          </>
+                        )}
+                      </button>
+                    )}
+                  </div>
                 </div>
 
                 {course.prerequisiteCoverage === 'unavailable' ? (
@@ -140,6 +182,29 @@ export function PrerequisitesTab({
                         <span className="inline-flex w-fit px-2.5 py-1 rounded-btn bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold tabular-nums">
                           Minimum {rel.minCredits} credits
                         </span>
+                      ) : course.prerequisitesByMajor && course.prerequisitesByMajor.length > 0 ? (
+                        <div className="space-y-1.5">
+                          {course.prerequisitesByMajor.map((entry) => (
+                            <div key={entry.major} className="flex flex-wrap items-center gap-1.5">
+                              <span className="text-xs text-text-muted">{entry.major}:</span>
+                              {entry.courses.map((reqCode) => (
+                                <button
+                                  key={reqCode}
+                                  type="button"
+                                  onClick={() => setQuery(reqCode)}
+                                  className="px-2 py-0.5 rounded-btn border bg-surface border-app-border hover:border-orange-300 text-text-primary text-xs font-semibold transition-colors"
+                                >
+                                  {reqCode}
+                                </button>
+                              ))}
+                            </div>
+                          ))}
+                          {course.isHistoricalFallback && (
+                            <p className="text-[11px] text-amber-800 font-medium">
+                              Historical information (based on Fall 2026 data)
+                            </p>
+                          )}
+                        </div>
                       ) : rel.requiredCourses.length === 0 ? (
                         <span className="text-xs text-text-muted">No prerequisite</span>
                       ) : (
