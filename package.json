@@ -8,7 +8,8 @@
     "start": "next start",
     "test": "vitest run",
     "test:watch": "vitest",
-    "extract:exams": "python scripts/extract_exams.py"
+    "extract:exams": "python scripts/extract_exams.py",
+    "extract:spring27": "python scripts/extract_spring27.py"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

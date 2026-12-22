@@ -1,0 +1,1162 @@
+{
+  "term": "Spring 2027",
+  "source": "IMG_20261215_0001_compressed-1.pdf",
+  "slotDefinitions": {
+    "regular": {
+      "T1": {
+        "label": "T1",
+        "start": "09:00 AM",
+        "end": "11:00 AM",
+        "startMin": 540,
+        "endMin": 660
+      },
+      "T2": {
+        "label": "T2",
+        "start": "11:45 AM",
+        "end": "01:45 PM",
+        "startMin": 705,
+        "endMin": 825
+      },
+      "T3": {
+        "label": "T3",
+        "start": "02:30 PM",
+        "end": "04:30 PM",
+        "startMin": 870,
+        "endMin": 990
+      }
+    },
+    "friday": {
+      "T1": {
+        "label": "T1",
+        "start": "08:30 AM",
+        "end": "10:30 AM",
+        "startMin": 510,
+        "endMin": 630
+      },
+      "T2": {
+        "label": "T2",
+        "start": "11:00 AM",
+        "end": "01:00 PM",
+        "startMin": 660,
+        "endMin": 780
+      },
+      "T3": {
+        "label": "T3",
+        "start": "02:30 PM",
+        "end": "04:30 PM",
+        "startMin": 870,
+        "endMin": 990
+      }
+    }
+  },
+  "counts": {
+    "totalTemplateEntries": 84,
+    "bscseEntries": 57,
+    "bsdsEntries": 45,
+    "finalOnlyEntries": 14
+  },
+  "entries": [
+    {
+      "day": 1,
+      "slot": "T1",
+      "courseCode": "ENG 1011",
+      "aliases": [
+        "ENG 101"
+      ],
+      "programs": [
+        "BSCSE",
+        "BSDS"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "ENG 1011/ENG 101 (BSCSE/BSDS)",
+      "programNotes": null
+    },
+    {
+      "day": 1,
+      "slot": "T1",
+      "courseCode": "CSE 4509",
+      "aliases": [
+        "CSI 309"
+      ],
+      "programs": [
+        "BSCSE"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "CSI 309/CSE 4509 (BSCSE)/CSE 4511 (BSDS)",
+      "programNotes": "Shared slot with BSDS course CSE 4511"
+    },
+    {
+      "day": 1,
+      "slot": "T1",
+      "courseCode": "CSE 4511",
+      "aliases": [
+        "CSI 309"
+      ],
+      "programs": [
+        "BSDS"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "CSI 309/CSE 4509 (BSCSE)/CSE 4511 (BSDS)",
+      "programNotes": "BSDS Operating Systems code mapped with BSCSE CSE 4509"
+    },
+    {
+      "day": 1,
+      "slot": "T1",
+      "courseCode": "GED 1005",
+      "aliases": [],
+      "programs": [
+        "BSCSE",
+        "BSDS"
+      ],
+      "applicability": "final-only",
+      "rawCellText": "GED 1005 (BSCSE/BSDS) (Only Final Exam)",
+      "programNotes": null
+    },
+    {
+      "day": 1,
+      "slot": "T1",
+      "courseCode": "DS 4491",
+      "aliases": [],
+      "programs": [
+        "BSDS"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "DS 4491 (BSDS)",
+      "programNotes": null
+    },
+    {
+      "day": 1,
+      "slot": "T1",
+      "courseCode": "IPE 3401",
+      "aliases": [
+        "IPE 401"
+      ],
+      "programs": [
+        "BSCSE",
+        "BSDS"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "IPE 401/IPE 3401 (BSCSE/BSDS)",
+      "programNotes": null
+    },
+    {
+      "day": 1,
+      "slot": "T2",
+      "courseCode": "ENG 1013",
+      "aliases": [
+        "ENG 103"
+      ],
+      "programs": [
+        "BSCSE",
+        "BSDS"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "ENG 1013/ENG 103 (BSCSE/BSDS)",
+      "programNotes": null
+    },
+    {
+      "day": 1,
+      "slot": "T2",
+      "courseCode": "DS 4217",
+      "aliases": [],
+      "programs": [
+        "BSDS"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "DS 4217 (BSDS)",
+      "programNotes": null
+    },
+    {
+      "day": 1,
+      "slot": "T2",
+      "courseCode": "DS 3885",
+      "aliases": [],
+      "programs": [
+        "BSDS"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "DS 3885 (BSDS)",
+      "programNotes": null
+    },
+    {
+      "day": 1,
+      "slot": "T3",
+      "courseCode": "CSE 3313",
+      "aliases": [
+        "CSE 313"
+      ],
+      "programs": [
+        "BSCSE"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "CSE 313/CSE 3313 (BSCSE)",
+      "programNotes": null
+    },
+    {
+      "day": 1,
+      "slot": "T3",
+      "courseCode": "SOC 2101",
+      "aliases": [
+        "SOC 101"
+      ],
+      "programs": [
+        "BSCSE"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "SOC 101/SOC 2101 (BSCSE) SOC 2102 (BSDS)",
+      "programNotes": "Shared slot with BSDS SOC 2102"
+    },
+    {
+      "day": 1,
+      "slot": "T3",
+      "courseCode": "SOC 2102",
+      "aliases": [
+        "SOC 101"
+      ],
+      "programs": [
+        "BSDS"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "SOC 101/SOC 2101 (BSCSE) SOC 2102 (BSDS)",
+      "programNotes": null
+    },
+    {
+      "day": 1,
+      "slot": "T3",
+      "courseCode": "MATH 2107",
+      "aliases": [],
+      "programs": [
+        "BSDS"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "MATH 2107 (BSDS)",
+      "programNotes": null
+    },
+    {
+      "day": 1,
+      "slot": "T3",
+      "courseCode": "CSE 4889",
+      "aliases": [
+        "CSE 489"
+      ],
+      "programs": [
+        "BSCSE"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "CSE 489/CSE 4889 (BSCSE) DS 4889 (BSDS)",
+      "programNotes": "Shared slot with BSDS DS 4889"
+    },
+    {
+      "day": 1,
+      "slot": "T3",
+      "courseCode": "DS 4889",
+      "aliases": [],
+      "programs": [
+        "BSDS"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "CSE 489/CSE 4889 (BSCSE) DS 4889 (BSDS)",
+      "programNotes": null
+    },
+    {
+      "day": 1,
+      "slot": "T3",
+      "courseCode": "CSE 4813",
+      "aliases": [],
+      "programs": [
+        "BSCSE"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "CSE 4813 (BSCSE)/DS 4211 (BSDS)",
+      "programNotes": "Shared slot with BSDS DS 4211"
+    },
+    {
+      "day": 1,
+      "slot": "T3",
+      "courseCode": "DS 4211",
+      "aliases": [],
+      "programs": [
+        "BSDS"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "CSE 4813 (BSCSE)/DS 4211 (BSDS)",
+      "programNotes": null
+    },
+    {
+      "day": 1,
+      "slot": "T3",
+      "courseCode": "CSE 4125",
+      "aliases": [],
+      "programs": [
+        "BSCSE"
+      ],
+      "applicability": "final-only",
+      "rawCellText": "CSE 4125 (BSCSE) (Only Final Exam)",
+      "programNotes": null
+    },
+    {
+      "day": 2,
+      "slot": "T1",
+      "courseCode": "CSE 4121",
+      "aliases": [],
+      "programs": [
+        "BSCSE"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "CSE 4121 (BSCSE)",
+      "programNotes": null
+    },
+    {
+      "day": 2,
+      "slot": "T1",
+      "courseCode": "CSE 3521",
+      "aliases": [
+        "CSI 221"
+      ],
+      "programs": [
+        "BSCSE",
+        "BSDS"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "CSI 221/CSE 3521 (BSCSE/BSDS)",
+      "programNotes": null
+    },
+    {
+      "day": 2,
+      "slot": "T1",
+      "courseCode": "CSE 4379",
+      "aliases": [],
+      "programs": [
+        "BSCSE"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "CSE 4379 (BSCSE)",
+      "programNotes": null
+    },
+    {
+      "day": 2,
+      "slot": "T2",
+      "courseCode": "CSE 4325",
+      "aliases": [
+        "CSE 425"
+      ],
+      "programs": [
+        "BSCSE"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "CSE 425/CSE 4325 (BSCSE)",
+      "programNotes": null
+    },
+    {
+      "day": 2,
+      "slot": "T2",
+      "courseCode": "MATH 1151",
+      "aliases": [
+        "MATH 151"
+      ],
+      "programs": [
+        "BSCSE",
+        "BSDS"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "MATH 151/MATH 1151 (BSCSE/BSDS)",
+      "programNotes": null
+    },
+    {
+      "day": 2,
+      "slot": "T3",
+      "courseCode": "ACT 2111",
+      "aliases": [
+        "ACT 111"
+      ],
+      "programs": [
+        "BSCSE",
+        "BSDS"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "ACT 111/ACT 2111 (BSCSE/BSDS)",
+      "programNotes": null
+    },
+    {
+      "day": 2,
+      "slot": "T3",
+      "courseCode": "MATH 2205",
+      "aliases": [
+        "STAT 205"
+      ],
+      "programs": [
+        "BSCSE",
+        "BSDS"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "STAT 205/MATH 2205 (BSCSE/BSDS)",
+      "programNotes": null
+    },
+    {
+      "day": 3,
+      "slot": "T1",
+      "courseCode": "CSE 3811",
+      "aliases": [
+        "CSI 341"
+      ],
+      "programs": [
+        "BSCSE"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "CSI 341/CSE 3811 (BSCSE)",
+      "programNotes": null
+    },
+    {
+      "day": 3,
+      "slot": "T1",
+      "courseCode": "CSE 4451",
+      "aliases": [
+        "CSE 451"
+      ],
+      "programs": [
+        "BSCSE"
+      ],
+      "applicability": "final-only",
+      "rawCellText": "CSE 4451/CSE 451 (BSCSE)/DS 4123 (BSDS) (Only Final Exam)",
+      "programNotes": "Shared slot with BSDS DS 4123"
+    },
+    {
+      "day": 3,
+      "slot": "T1",
+      "courseCode": "DS 4123",
+      "aliases": [],
+      "programs": [
+        "BSDS"
+      ],
+      "applicability": "final-only",
+      "rawCellText": "CSE 4451/CSE 451 (BSCSE)/DS 4123 (BSDS) (Only Final Exam)",
+      "programNotes": null
+    },
+    {
+      "day": 3,
+      "slot": "T2",
+      "courseCode": "CSE 2213",
+      "aliases": [
+        "CSI 219"
+      ],
+      "programs": [
+        "BSCSE",
+        "BSDS"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "CSI 219/CSE 2213 (BSCSE/BSDS)",
+      "programNotes": null
+    },
+    {
+      "day": 3,
+      "slot": "T2",
+      "courseCode": "PMG 4101",
+      "aliases": [
+        "CSE 469"
+      ],
+      "programs": [
+        "BSCSE"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "CSE 469/PMG 4101 (BSCSE)",
+      "programNotes": null
+    },
+    {
+      "day": 3,
+      "slot": "T2",
+      "courseCode": "TEC 2499",
+      "aliases": [],
+      "programs": [
+        "BSCSE",
+        "BSDS"
+      ],
+      "applicability": "final-only",
+      "rawCellText": "TEC 2499 (BSCSE/BSDS) (Only Final Exam)",
+      "programNotes": null
+    },
+    {
+      "day": 3,
+      "slot": "T3",
+      "courseCode": "CSE 1325",
+      "aliases": [
+        "CSE 225"
+      ],
+      "programs": [
+        "BSCSE"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "CSE 225/CSE 1325 (BSCSE)",
+      "programNotes": null
+    },
+    {
+      "day": 3,
+      "slot": "T3",
+      "courseCode": "DS 4119",
+      "aliases": [],
+      "programs": [
+        "BSDS"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "DS 4119 (BSDS)",
+      "programNotes": null
+    },
+    {
+      "day": 3,
+      "slot": "T3",
+      "courseCode": "CSE 4949",
+      "aliases": [],
+      "programs": [
+        "BSCSE"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "CSE 4949 (BSCSE)",
+      "programNotes": null
+    },
+    {
+      "day": 3,
+      "slot": "T3",
+      "courseCode": "BIO 3105",
+      "aliases": [],
+      "programs": [
+        "BSCSE"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "BIO 3105 (BSCSE)/BIO 3107 (BSDS)",
+      "programNotes": "Shared slot with BSDS BIO 3107"
+    },
+    {
+      "day": 3,
+      "slot": "T3",
+      "courseCode": "BIO 3107",
+      "aliases": [],
+      "programs": [
+        "BSDS"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "BIO 3105 (BSCSE)/BIO 3107 (BSDS)",
+      "programNotes": null
+    },
+    {
+      "day": 3,
+      "slot": "T3",
+      "courseCode": "CSE 4777",
+      "aliases": [],
+      "programs": [
+        "BSCSE"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "CSE 4777 (Elective) (BSCSE)",
+      "programNotes": null
+    },
+    {
+      "day": 4,
+      "slot": "T1",
+      "courseCode": "CSE 4883",
+      "aliases": [
+        "CSI 483"
+      ],
+      "programs": [
+        "BSCSE"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "CSI 483/CSE 4883 (BSCSE)",
+      "programNotes": null
+    },
+    {
+      "day": 4,
+      "slot": "T1",
+      "courseCode": "CSE 4327",
+      "aliases": [],
+      "programs": [
+        "BSCSE"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "CSE 4327 (BSCSE)",
+      "programNotes": null
+    },
+    {
+      "day": 4,
+      "slot": "T1",
+      "courseCode": "CSE 4811",
+      "aliases": [],
+      "programs": [
+        "BSCSE"
+      ],
+      "applicability": "final-only",
+      "rawCellText": "CSE 4811 (BSCSE) DS 4213 (BSDS) (Only Final Exam)",
+      "programNotes": "Shared slot with BSDS DS 4213"
+    },
+    {
+      "day": 4,
+      "slot": "T1",
+      "courseCode": "DS 4213",
+      "aliases": [],
+      "programs": [
+        "BSDS"
+      ],
+      "applicability": "final-only",
+      "rawCellText": "CSE 4811 (BSCSE) DS 4213 (BSDS) (Only Final Exam)",
+      "programNotes": null
+    },
+    {
+      "day": 4,
+      "slot": "T2",
+      "courseCode": "CSE 1111",
+      "aliases": [
+        "CSI 121"
+      ],
+      "programs": [
+        "BSCSE"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "CSI 121/CSE 1111 (BSCSE)",
+      "programNotes": null
+    },
+    {
+      "day": 4,
+      "slot": "T2",
+      "courseCode": "CSE 2215",
+      "aliases": [
+        "CSI 217"
+      ],
+      "programs": [
+        "BSCSE",
+        "BSDS"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "CSI 217/CSE 2215 (BSCSE/BSDS)",
+      "programNotes": null
+    },
+    {
+      "day": 4,
+      "slot": "T2",
+      "courseCode": "DS 1501",
+      "aliases": [],
+      "programs": [
+        "BSDS"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "DS 1501 (BSDS)",
+      "programNotes": null
+    },
+    {
+      "day": 4,
+      "slot": "T2",
+      "courseCode": "CSE 4435",
+      "aliases": [],
+      "programs": [
+        "BSCSE"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "CSE 4435 (BSCSE)",
+      "programNotes": null
+    },
+    {
+      "day": 4,
+      "slot": "T2",
+      "courseCode": "DS 2251",
+      "aliases": [],
+      "programs": [
+        "BSDS"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "DS 2251 (BSDS)",
+      "programNotes": null
+    },
+    {
+      "day": 4,
+      "slot": "T3",
+      "courseCode": "CSE 3711",
+      "aliases": [
+        "CSE 323"
+      ],
+      "programs": [
+        "BSCSE"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "CSE 323/CSE 3711 (BSCSE)",
+      "programNotes": null
+    },
+    {
+      "day": 4,
+      "slot": "T3",
+      "courseCode": "CSE 4523",
+      "aliases": [],
+      "programs": [
+        "BSCSE"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "DS 4523 (BSDS)/CSE 4523 (BSCSE)",
+      "programNotes": "Not listed in Spring 2027 BSCSE Offering PDF"
+    },
+    {
+      "day": 4,
+      "slot": "T3",
+      "courseCode": "DS 4523",
+      "aliases": [],
+      "programs": [
+        "BSDS"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "DS 4523 (BSDS)/CSE 4523 (BSCSE)",
+      "programNotes": null
+    },
+    {
+      "day": 4,
+      "slot": "T3",
+      "courseCode": "DS 3101",
+      "aliases": [],
+      "programs": [
+        "BSDS"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "DS 3101 (BSDS)",
+      "programNotes": null
+    },
+    {
+      "day": 5,
+      "slot": "T1",
+      "courseCode": "MATH 2201",
+      "aliases": [
+        "MATH 201"
+      ],
+      "programs": [
+        "BSCSE"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "MATH 201/MATH 2201 (BSCSE) MATH 1153 (BSDS)",
+      "programNotes": "Shared slot with BSDS MATH 1153"
+    },
+    {
+      "day": 5,
+      "slot": "T1",
+      "courseCode": "MATH 1153",
+      "aliases": [],
+      "programs": [
+        "BSDS"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "MATH 201/MATH 2201 (BSCSE) MATH 1153 (BSDS)",
+      "programNotes": null
+    },
+    {
+      "day": 5,
+      "slot": "T1",
+      "courseCode": "CSE 3411",
+      "aliases": [
+        "CSI 311"
+      ],
+      "programs": [
+        "BSCSE",
+        "BSDS"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "CSI 311/CSE 3411 (BSCSE/BSDS)",
+      "programNotes": null
+    },
+    {
+      "day": 5,
+      "slot": "T1",
+      "courseCode": "EEE 4261",
+      "aliases": [],
+      "programs": [
+        "BSCSE"
+      ],
+      "applicability": "final-only",
+      "rawCellText": "EEE 4261 (Only Final Exam) (BSCSE)",
+      "programNotes": null
+    },
+    {
+      "day": 5,
+      "slot": "T2",
+      "courseCode": "CSE 2217",
+      "aliases": [
+        "CSI 227"
+      ],
+      "programs": [
+        "BSCSE",
+        "BSDS"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "CSI 227/CSE 2217 (BSCSE/BSDS)",
+      "programNotes": null
+    },
+    {
+      "day": 5,
+      "slot": "T2",
+      "courseCode": "DS 1101",
+      "aliases": [],
+      "programs": [
+        "BSDS"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "DS 1101 (BSDS)",
+      "programNotes": null
+    },
+    {
+      "day": 5,
+      "slot": "T3",
+      "courseCode": "CSE 3421",
+      "aliases": [
+        "CSI 321"
+      ],
+      "programs": [
+        "BSCSE",
+        "BSDS"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "CSI 321/CSE 3421 (BSCSE/BSDS)",
+      "programNotes": null
+    },
+    {
+      "day": 5,
+      "slot": "T3",
+      "courseCode": "CSE 4587",
+      "aliases": [],
+      "programs": [
+        "BSCSE",
+        "BSDS"
+      ],
+      "applicability": "final-only",
+      "rawCellText": "CSE 4587 (BSCSE/BSDS) (Only Final Exam)",
+      "programNotes": null
+    },
+    {
+      "day": 5,
+      "slot": "T3",
+      "courseCode": "CSE 4337",
+      "aliases": [],
+      "programs": [
+        "BSCSE"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "CSE 4337 (BSCSE)",
+      "programNotes": null
+    },
+    {
+      "day": 5,
+      "slot": "T3",
+      "courseCode": "CSE 4817",
+      "aliases": [],
+      "programs": [
+        "BSCSE"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "CSE 4817 (BSCSE) DS 4817 (BSDS)",
+      "programNotes": "Shared slot with BSDS DS 4817"
+    },
+    {
+      "day": 5,
+      "slot": "T3",
+      "courseCode": "DS 4817",
+      "aliases": [],
+      "programs": [
+        "BSDS"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "CSE 4817 (BSCSE) DS 4817 (BSDS)",
+      "programNotes": null
+    },
+    {
+      "day": 5,
+      "slot": "T3",
+      "courseCode": "MATH 2183",
+      "aliases": [
+        "MATH 183"
+      ],
+      "programs": [
+        "BSCSE"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "MATH 183/MATH 2183 (BSCSE)",
+      "programNotes": null
+    },
+    {
+      "day": 6,
+      "slot": "T1",
+      "courseCode": "BDS 1201",
+      "aliases": [
+        "BDS 1202"
+      ],
+      "programs": [
+        "BSCSE",
+        "BSDS"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "BDS 1201/BDS 1202 (BSCSE) BDS 1201 (BSDS)",
+      "programNotes": "BSCSE allows BDS 1202 alias; not in Spring 2027 BSCSE Offering PDF"
+    },
+    {
+      "day": 6,
+      "slot": "T1",
+      "courseCode": "ECO 4101",
+      "aliases": [
+        "ECO 213"
+      ],
+      "programs": [
+        "BSCSE",
+        "BSDS"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "ECO 213/ECO 4101 (BSCSE/BSDS)",
+      "programNotes": null
+    },
+    {
+      "day": 6,
+      "slot": "T1",
+      "courseCode": "DS 3521",
+      "aliases": [],
+      "programs": [
+        "BSDS"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "DS 3521 (BSDS)",
+      "programNotes": null
+    },
+    {
+      "day": 6,
+      "slot": "T2",
+      "courseCode": "CSE 1115",
+      "aliases": [
+        "CSI 211"
+      ],
+      "programs": [
+        "BSCSE"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "CSI 211/CSE 1115 (BSCSE)",
+      "programNotes": null
+    },
+    {
+      "day": 6,
+      "slot": "T2",
+      "courseCode": "DS 1115",
+      "aliases": [],
+      "programs": [
+        "BSDS"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "DS 1115 (BSDS)",
+      "programNotes": null
+    },
+    {
+      "day": 6,
+      "slot": "T2",
+      "courseCode": "DS 4825",
+      "aliases": [],
+      "programs": [
+        "BSDS"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "DS 4825 (BSDS)",
+      "programNotes": null
+    },
+    {
+      "day": 6,
+      "slot": "T3",
+      "courseCode": "EEE 2113",
+      "aliases": [
+        "CSE 113"
+      ],
+      "programs": [
+        "BSCSE"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "CSE 113/EEE 2113 (BSCSE)",
+      "programNotes": null
+    },
+    {
+      "day": 6,
+      "slot": "T3",
+      "courseCode": "EEE 2123",
+      "aliases": [
+        "CSE 123"
+      ],
+      "programs": [
+        "BSCSE"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "CSE 123/EEE 2123 (BSCSE)",
+      "programNotes": null
+    },
+    {
+      "day": 6,
+      "slot": "T3",
+      "courseCode": "CSE 4531",
+      "aliases": [],
+      "programs": [
+        "BSCSE"
+      ],
+      "applicability": "final-only",
+      "rawCellText": "CSE 4531 (BSCSE) (Only Final Exam)",
+      "programNotes": null
+    },
+    {
+      "day": 6,
+      "slot": "T3",
+      "courseCode": "CSE 4181",
+      "aliases": [
+        "CSE 481"
+      ],
+      "programs": [
+        "BSCSE"
+      ],
+      "applicability": "final-only",
+      "rawCellText": "CSE 481/CSE 4181 (Only Final Exam) (BSCSE)",
+      "programNotes": null
+    },
+    {
+      "day": 6,
+      "slot": "T3",
+      "courseCode": "CSE 4133",
+      "aliases": [],
+      "programs": [
+        "BSCSE"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "CSE 4133 (BSCSE)",
+      "programNotes": null
+    },
+    {
+      "day": 6,
+      "slot": "T3",
+      "courseCode": "DS 3120",
+      "aliases": [],
+      "programs": [
+        "BSDS"
+      ],
+      "applicability": "final-only",
+      "rawCellText": "DS 3120 (BSDS) (Only Final Exam)",
+      "programNotes": null
+    },
+    {
+      "day": 7,
+      "slot": "T1",
+      "courseCode": "DS 4891",
+      "aliases": [],
+      "programs": [
+        "BSDS"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "DS 4891 (BSDS)",
+      "programNotes": null
+    },
+    {
+      "day": 7,
+      "slot": "T1",
+      "courseCode": "CSE 4165",
+      "aliases": [
+        "CSE 465"
+      ],
+      "programs": [
+        "BSCSE"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "CSE 465/CSE 4165 (BSCSE)",
+      "programNotes": null
+    },
+    {
+      "day": 7,
+      "slot": "T1",
+      "courseCode": "DS 4115",
+      "aliases": [],
+      "programs": [
+        "BSDS"
+      ],
+      "applicability": "final-only",
+      "rawCellText": "DS 4115 (BSDS) (Only Final Exam)",
+      "programNotes": null
+    },
+    {
+      "day": 7,
+      "slot": "T2",
+      "courseCode": "CSE 2233",
+      "aliases": [
+        "CSI 233"
+      ],
+      "programs": [
+        "BSCSE"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "CSI 233/CSE 2233 (BSCSE)",
+      "programNotes": null
+    },
+    {
+      "day": 7,
+      "slot": "T2",
+      "courseCode": "CSE 4815",
+      "aliases": [],
+      "programs": [
+        "BSCSE"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "CSE 4815 (BSCSE)",
+      "programNotes": null
+    },
+    {
+      "day": 7,
+      "slot": "T2",
+      "courseCode": "DS 4229",
+      "aliases": [],
+      "programs": [
+        "BSDS"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "DS 4229 (BSDS)",
+      "programNotes": null
+    },
+    {
+      "day": 7,
+      "slot": "T2",
+      "courseCode": "CSE 4399",
+      "aliases": [],
+      "programs": [
+        "BSCSE"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "CSE 4399 (BSCSE)",
+      "programNotes": "Not listed in Spring 2027 BSCSE Offering PDF"
+    },
+    {
+      "day": 7,
+      "slot": "T3",
+      "courseCode": "PHY 2105",
+      "aliases": [
+        "PHY 105"
+      ],
+      "programs": [
+        "BSCSE",
+        "BSDS"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "PHY 2105/PHY 105 (BSCSE/BSDS)",
+      "programNotes": null
+    },
+    {
+      "day": 7,
+      "slot": "T3",
+      "courseCode": "CSE 4495",
+      "aliases": [
+        "CSE 495"
+      ],
+      "programs": [
+        "BSCSE"
+      ],
+      "applicability": "final-only",
+      "rawCellText": "CSE 4495/CSE 495 (BSCSE) (Only Final Exam)",
+      "programNotes": null
+    },
+    {
+      "day": 7,
+      "slot": "T3",
+      "courseCode": "DS 3881",
+      "aliases": [],
+      "programs": [
+        "BSDS"
+      ],
+      "applicability": "mid-and-final",
+      "rawCellText": "DS 3881 (BSDS)",
+      "programNotes": null
+    }
+  ]
+}
