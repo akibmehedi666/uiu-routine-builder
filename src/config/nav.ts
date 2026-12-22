@@ -3,7 +3,7 @@
  * Single source of truth driving route-based navigation items and right-cluster actions.
  */
 
-export type NavRoute = 'home' | 'builder' | 'directory' | 'faculty-directory' | 'exams';
+export type NavRoute = 'home' | 'builder' | 'directory' | 'faculty-directory' | 'exams' | 'pre-advising';
 
 export interface NavItem {
   route: NavRoute;
@@ -18,6 +18,7 @@ export const NAV_ITEMS: NavItem[] = [
   { route: 'directory', href: '/faculty', label: 'Course Directory' },
   { route: 'faculty-directory', href: '/faculty-directory', label: 'Faculty Directory' },
   { route: 'exams', href: '/exams', label: 'Exams' },
+  { route: 'pre-advising', href: '/pre-advising', label: 'Pre-Advising' },
 ];
 
 export interface NavActionConfig {
@@ -77,6 +78,18 @@ export function getNavConfig(pathname: string): NavRouteConfig {
         showSaved: true,
         showShortcuts: false,
         showGuide: true,
+        showBuildCta: true,
+      },
+    };
+  }
+
+  if (pathname.startsWith('/pre-advising')) {
+    return {
+      activeRoute: 'pre-advising',
+      actions: {
+        showSaved: false,
+        showShortcuts: false,
+        showGuide: false,
         showBuildCta: true,
       },
     };

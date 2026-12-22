@@ -15,7 +15,7 @@ import {
   parseExamsPageParams,
   serializeExamsPageParams,
   ExamRow,
-} from '../lib/exams';
+} from '../exams';
 import { serializeToParams } from '../../utils/urlSync';
 import { buildSavedRoutineObject, encodeSharedRoutineUrl } from '../../utils/savedRoutinesStorage';
 import { ScheduleResult, Section, SolveRequest } from '../../types';

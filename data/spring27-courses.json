@@ -1,0 +1,4669 @@
+{
+  "term": "Spring 2027",
+  "sources": {
+    "bscseCourseOffering": "BSCSE-Course-Offering-Spring-27_Searchable.pdf",
+    "examTemplate": "IMG_20261215_0001_compressed-1.pdf"
+  },
+  "coverage": {
+    "bscse": "complete",
+    "bsds": "exam-template-only (no BSDS offering or prerequisite document provided)"
+  },
+  "counts": {
+    "offeringRawRows": 85,
+    "offeringPlaceholderRows": 8,
+    "offeringDeduplicatedCourses": 73,
+    "templateOnlyBscseCourses": 3,
+    "bsdsExamOnlyCourses": 27,
+    "totalCatalogEntries": 103
+  },
+  "placeholderSlots": [
+    {
+      "trimester": 9,
+      "placeholderCode": "GED OPT1",
+      "title": "General Education Optional-I",
+      "credits": 3,
+      "rawPrerequisite": "X"
+    },
+    {
+      "trimester": 10,
+      "placeholderCode": "CSE ****",
+      "title": "Elective - I",
+      "credits": 3,
+      "rawPrerequisite": "X"
+    },
+    {
+      "trimester": 11,
+      "placeholderCode": "GED OPT2",
+      "title": "General Education Optional - II",
+      "credits": 3,
+      "rawPrerequisite": ""
+    },
+    {
+      "trimester": 11,
+      "placeholderCode": "CSE ****",
+      "title": "Elective - II",
+      "credits": 3,
+      "rawPrerequisite": ""
+    },
+    {
+      "trimester": 11,
+      "placeholderCode": "CSE ****",
+      "title": "Elective - III",
+      "credits": 3,
+      "rawPrerequisite": ""
+    },
+    {
+      "trimester": 12,
+      "placeholderCode": "GED OPT3",
+      "title": "General Education Optional - III",
+      "credits": 3,
+      "rawPrerequisite": ""
+    },
+    {
+      "trimester": 12,
+      "placeholderCode": "CSE ****",
+      "title": "Elective - IV",
+      "credits": 3,
+      "rawPrerequisite": ""
+    },
+    {
+      "trimester": 12,
+      "placeholderCode": "CSE ****",
+      "title": "Elective - V",
+      "credits": 3,
+      "rawPrerequisite": ""
+    }
+  ],
+  "courses": [
+    {
+      "code": "ENG 1011",
+      "aliases": [
+        "ENG 101"
+      ],
+      "title": "English I",
+      "credits": 3,
+      "recommendedTrimester": 1,
+      "offeredTrimesters": [
+        1
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "X",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE",
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 1,
+      "offeringExamSlot": "T1",
+      "examDay": 1,
+      "examSlot": "T1",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 1",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 2213",
+      "aliases": [
+        "CSI 219"
+      ],
+      "title": "Discrete Mathematics",
+      "credits": 3,
+      "recommendedTrimester": 1,
+      "offeredTrimesters": [
+        1
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "X",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE",
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 3,
+      "offeringExamSlot": "T2",
+      "examDay": 3,
+      "examSlot": "T2",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 1",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 1110",
+      "aliases": [],
+      "title": "Introduction to Computer Systems",
+      "credits": 1,
+      "recommendedTrimester": 1,
+      "offeredTrimesters": [
+        1
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "X",
+      "isLab": true,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": false,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": null,
+      "examSlot": null,
+      "examApplicability": "na",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 1",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MATH 1151",
+      "aliases": [
+        "MATH 151"
+      ],
+      "title": "Fundamental Calculus",
+      "credits": 3,
+      "recommendedTrimester": 1,
+      "offeredTrimesters": [
+        1
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "X",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE",
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 2,
+      "offeringExamSlot": "T2",
+      "examDay": 2,
+      "examSlot": "T2",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 1",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ENG 1013",
+      "aliases": [
+        "ENG 103"
+      ],
+      "title": "English II",
+      "credits": 3,
+      "recommendedTrimester": 2,
+      "offeredTrimesters": [
+        2
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [
+        "ENG 1011"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "ENG 1011",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE",
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 1,
+      "offeringExamSlot": "T2",
+      "examDay": 1,
+      "examSlot": "T2",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 2",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 1111",
+      "aliases": [
+        "CSI 121"
+      ],
+      "title": "Structured Programming Language",
+      "credits": 3,
+      "recommendedTrimester": 2,
+      "offeredTrimesters": [
+        2
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [
+        "CSE 1110"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 1110",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 4,
+      "offeringExamSlot": "T2",
+      "examDay": 4,
+      "examSlot": "T2",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 2",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 1112",
+      "aliases": [],
+      "title": "Structured Programming Language",
+      "credits": 1,
+      "recommendedTrimester": 2,
+      "offeredTrimesters": [
+        2
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [
+        "CSE 1110"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 1110",
+      "isLab": true,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": false,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": null,
+      "examSlot": null,
+      "examApplicability": "na",
+      "discrepancies": [
+        "title-omits-lab-in-pdf"
+      ],
+      "appearances": [
+        {
+          "group": "Trimester 2",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MATH 2183",
+      "aliases": [
+        "MATH 183"
+      ],
+      "title": "Calculus and Linear Algebra",
+      "credits": 3,
+      "recommendedTrimester": 2,
+      "offeredTrimesters": [
+        2
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [
+        "MATH 1151"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "MATH 1151",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 5,
+      "offeringExamSlot": "T3",
+      "examDay": 5,
+      "examSlot": "T3",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 2",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MATH 2201",
+      "aliases": [
+        "MATH 201"
+      ],
+      "title": "Coordinate Geometry and Vector",
+      "credits": 3,
+      "recommendedTrimester": 3,
+      "offeredTrimesters": [
+        3
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [
+        "MATH 1151"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "MATH 1151",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 5,
+      "offeringExamSlot": "T1",
+      "examDay": 5,
+      "examSlot": "T1",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [
+        "truncated-title-in-pdf"
+      ],
+      "appearances": [
+        {
+          "group": "Trimester 3",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PHY 2105",
+      "aliases": [
+        "PHY 105"
+      ],
+      "title": "Physics",
+      "credits": 3,
+      "recommendedTrimester": 3,
+      "offeredTrimesters": [
+        3
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "X",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE",
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 7,
+      "offeringExamSlot": "T3",
+      "examDay": 7,
+      "examSlot": "T3",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 3",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PHY 2106",
+      "aliases": [],
+      "title": "Physics Lab",
+      "credits": 1,
+      "recommendedTrimester": 3,
+      "offeredTrimesters": [
+        3
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "X",
+      "isLab": true,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": false,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": null,
+      "examSlot": null,
+      "examApplicability": "na",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 3",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 2215",
+      "aliases": [
+        "CSI 217"
+      ],
+      "title": "Data Structure and Algorithms I",
+      "credits": 3,
+      "recommendedTrimester": 3,
+      "offeredTrimesters": [
+        3
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [
+        "CSE 1111"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 1111",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE",
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 4,
+      "offeringExamSlot": "T2",
+      "examDay": 4,
+      "examSlot": "T2",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 3",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 2216",
+      "aliases": [],
+      "title": "Data Structure and Algorithms I",
+      "credits": 1,
+      "recommendedTrimester": 3,
+      "offeredTrimesters": [
+        3
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [
+        "CSE 1112"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 1112",
+      "isLab": true,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": false,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": null,
+      "examSlot": null,
+      "examApplicability": "na",
+      "discrepancies": [
+        "title-omits-lab-in-pdf"
+      ],
+      "appearances": [
+        {
+          "group": "Trimester 3",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MATH 2205",
+      "aliases": [
+        "STAT 205"
+      ],
+      "title": "Probability and Statistics",
+      "credits": 3,
+      "recommendedTrimester": 4,
+      "offeredTrimesters": [
+        4
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [
+        "MATH 1151"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "MATH 1151",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE",
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 2,
+      "offeringExamSlot": "T3",
+      "examDay": 2,
+      "examSlot": "T3",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 4",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 1325",
+      "aliases": [
+        "CSE 225"
+      ],
+      "title": "Digital Logic Design",
+      "credits": 3,
+      "recommendedTrimester": 4,
+      "offeredTrimesters": [
+        4
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "X",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 3,
+      "offeringExamSlot": "T3",
+      "examDay": 3,
+      "examSlot": "T3",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 4",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 1326",
+      "aliases": [],
+      "title": "Digital Logic Design Lab",
+      "credits": 1,
+      "recommendedTrimester": 4,
+      "offeredTrimesters": [
+        4
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "X",
+      "isLab": true,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": false,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": null,
+      "examSlot": null,
+      "examApplicability": "na",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 4",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 1115",
+      "aliases": [
+        "CSI 211"
+      ],
+      "title": "Object Oriented Programming",
+      "credits": 3,
+      "recommendedTrimester": 4,
+      "offeredTrimesters": [
+        4
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [
+        "CSE 2215"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 2215",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 6,
+      "offeringExamSlot": "T2",
+      "examDay": 6,
+      "examSlot": "T2",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 4",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 1116",
+      "aliases": [],
+      "title": "Object Oriented Programming Lab",
+      "credits": 1,
+      "recommendedTrimester": 4,
+      "offeredTrimesters": [
+        4
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [
+        "CSE 2216"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 2216",
+      "isLab": true,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": false,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": null,
+      "examSlot": null,
+      "examApplicability": "na",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 4",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 4165",
+      "aliases": [
+        "CSE 465"
+      ],
+      "title": "Web Programming",
+      "credits": 3,
+      "recommendedTrimester": 5,
+      "offeredTrimesters": [
+        5
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [
+        "CSE 1115",
+        "CSE 1116"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 1115, CSE 1116",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 7,
+      "offeringExamSlot": "T1",
+      "examDay": 7,
+      "examSlot": "T1",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 5",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "code": "SOC 2101",
+      "aliases": [
+        "SOC 101"
+      ],
+      "title": "Society, Technology and Engineering",
+      "credits": 3,
+      "recommendedTrimester": 5,
+      "offeredTrimesters": [
+        5
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "X",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 1,
+      "offeringExamSlot": "T3",
+      "examDay": 1,
+      "examSlot": "T3",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [
+        "truncated-title-in-pdf"
+      ],
+      "appearances": [
+        {
+          "group": "Trimester 5",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 2217",
+      "aliases": [
+        "CSI 227"
+      ],
+      "title": "Data Structure and Algorithms II",
+      "credits": 3,
+      "recommendedTrimester": 5,
+      "offeredTrimesters": [
+        5
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [
+        "CSE 2215"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 2215",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE",
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 5,
+      "offeringExamSlot": "T2",
+      "examDay": 5,
+      "examSlot": "T2",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 5",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 2218",
+      "aliases": [],
+      "title": "Data Structure and Algorithms II",
+      "credits": 1,
+      "recommendedTrimester": 5,
+      "offeredTrimesters": [
+        5
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [
+        "CSE 2216"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 2216",
+      "isLab": true,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": false,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": null,
+      "examSlot": null,
+      "examApplicability": "na",
+      "discrepancies": [
+        "title-omits-lab-in-pdf"
+      ],
+      "appearances": [
+        {
+          "group": "Trimester 5",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "code": "EEE 2113",
+      "aliases": [
+        "CSE 113"
+      ],
+      "title": "Electrical Circuits",
+      "credits": 3,
+      "recommendedTrimester": 5,
+      "offeredTrimesters": [
+        5
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "X",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 6,
+      "offeringExamSlot": "T3",
+      "examDay": 6,
+      "examSlot": "T3",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 5",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 3521",
+      "aliases": [
+        "CSI 221"
+      ],
+      "title": "Database Management Systems",
+      "credits": 3,
+      "recommendedTrimester": 6,
+      "offeredTrimesters": [
+        6
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [
+        "CSE 2215"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 2215",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE",
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 2,
+      "offeringExamSlot": "T1",
+      "examDay": 2,
+      "examSlot": "T1",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 6",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 3522",
+      "aliases": [],
+      "title": "Database Management Systems Lab",
+      "credits": 1,
+      "recommendedTrimester": 6,
+      "offeredTrimesters": [
+        6
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [
+        "CSE 2216"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 2216",
+      "isLab": true,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": false,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": null,
+      "examSlot": null,
+      "examApplicability": "na",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 6",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "code": "EEE 2123",
+      "aliases": [
+        "CSE 123"
+      ],
+      "title": "Electronics",
+      "credits": 3,
+      "recommendedTrimester": 6,
+      "offeredTrimesters": [
+        6
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [
+        "EEE 2113"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "EEE 2113",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 6,
+      "offeringExamSlot": "T3",
+      "examDay": 6,
+      "examSlot": "T3",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 6",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "code": "EEE 2124",
+      "aliases": [],
+      "title": "Electronics Lab",
+      "credits": 1,
+      "recommendedTrimester": 6,
+      "offeredTrimesters": [
+        6
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "X",
+      "isLab": true,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": false,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": null,
+      "examSlot": null,
+      "examApplicability": "na",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 6",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "code": "BIO 3105",
+      "aliases": [],
+      "title": "Biology for Engineers",
+      "credits": 3,
+      "recommendedTrimester": 6,
+      "offeredTrimesters": [
+        6
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "X",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 3,
+      "offeringExamSlot": "T3",
+      "examDay": 3,
+      "examSlot": "T3",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 6",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 3313",
+      "aliases": [
+        "CSE 313"
+      ],
+      "title": "Computer Architecture",
+      "credits": 3,
+      "recommendedTrimester": 7,
+      "offeredTrimesters": [
+        7
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [
+        "CSE 1325"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 1325",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 1,
+      "offeringExamSlot": "T3",
+      "examDay": 1,
+      "examSlot": "T3",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 7",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 2118",
+      "aliases": [],
+      "title": "Advanced Object Oriented",
+      "credits": 1,
+      "recommendedTrimester": 7,
+      "offeredTrimesters": [
+        7
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [
+        "CSE 1116"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 1116",
+      "isLab": true,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": false,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": null,
+      "examSlot": null,
+      "examApplicability": "na",
+      "discrepancies": [
+        "truncated-title-in-pdf"
+      ],
+      "appearances": [
+        {
+          "group": "Trimester 7",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 3811",
+      "aliases": [
+        "CSI 341"
+      ],
+      "title": "Artificial Intelligence",
+      "credits": 3,
+      "recommendedTrimester": 7,
+      "offeredTrimesters": [
+        7
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [
+        "MATH 2205",
+        "CSE 2217"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "MATH 2205, CSE 2217",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 3,
+      "offeringExamSlot": "T1",
+      "examDay": 3,
+      "examSlot": "T1",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 7",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 3812",
+      "aliases": [],
+      "title": "Artificial Intelligence Lab",
+      "credits": 1,
+      "recommendedTrimester": 7,
+      "offeredTrimesters": [
+        7
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [
+        "MATH 2205",
+        "CSE 2218"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "MATH 2205, CSE 2218",
+      "isLab": true,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": false,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": null,
+      "examSlot": null,
+      "examApplicability": "na",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 7",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 3411",
+      "aliases": [
+        "CSI 311"
+      ],
+      "title": "System Analysis and Design",
+      "credits": 3,
+      "recommendedTrimester": 7,
+      "offeredTrimesters": [
+        7
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [
+        "CSE 3521"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 3521",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE",
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 5,
+      "offeringExamSlot": "T1",
+      "examDay": 5,
+      "examSlot": "T1",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 7",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 3412",
+      "aliases": [],
+      "title": "System Analysis and Design Lab",
+      "credits": 1,
+      "recommendedTrimester": 7,
+      "offeredTrimesters": [
+        7
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [
+        "CSE 3522"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 3522",
+      "isLab": true,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": false,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": null,
+      "examSlot": null,
+      "examApplicability": "na",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 7",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 4325",
+      "aliases": [
+        "CSE 425"
+      ],
+      "title": "Microprocessors and Microcontrollers",
+      "credits": 3,
+      "recommendedTrimester": 8,
+      "offeredTrimesters": [
+        8
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [
+        "CSE 3313"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 3313",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 2,
+      "offeringExamSlot": "T2",
+      "examDay": 2,
+      "examSlot": "T2",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 8",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 4326",
+      "aliases": [],
+      "title": "Microprocessors and Microcontrollers",
+      "credits": 1,
+      "recommendedTrimester": 8,
+      "offeredTrimesters": [
+        8
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [
+        "EEE 2124"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "EEE 2124",
+      "isLab": true,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": false,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": null,
+      "examSlot": null,
+      "examApplicability": "na",
+      "discrepancies": [
+        "title-omits-lab-in-pdf"
+      ],
+      "appearances": [
+        {
+          "group": "Trimester 8",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 3421",
+      "aliases": [
+        "CSI 321"
+      ],
+      "title": "Software Engineering",
+      "credits": 3,
+      "recommendedTrimester": 8,
+      "offeredTrimesters": [
+        8
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [
+        "CSE 3411"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 3411",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE",
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 5,
+      "offeringExamSlot": "T3",
+      "examDay": 5,
+      "examSlot": "T3",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 8",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 3422",
+      "aliases": [],
+      "title": "Software Engineering Lab",
+      "credits": 1,
+      "recommendedTrimester": 8,
+      "offeredTrimesters": [
+        8
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [
+        "CSE 3412"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 3412",
+      "isLab": true,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": false,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": null,
+      "examSlot": null,
+      "examApplicability": "na",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 8",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 4889",
+      "aliases": [
+        "CSE 489"
+      ],
+      "title": "Machine Learning",
+      "credits": 3,
+      "recommendedTrimester": 8,
+      "offeredTrimesters": [
+        8,
+        10,
+        11,
+        12
+      ],
+      "categories": [
+        "Core",
+        "Elective"
+      ],
+      "majors": [
+        "AI and Data Science"
+      ],
+      "prerequisiteCourses": [
+        "CSE 3811",
+        "CSE 3812"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 3811, CSE 3812",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 1,
+      "offeringExamSlot": "T3",
+      "examDay": 1,
+      "examSlot": "T3",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 8",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            8
+          ]
+        },
+        {
+          "group": "Elective",
+          "category": "Elective",
+          "major": "AI and Data Science",
+          "trimesters": [
+            10,
+            11,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 2233",
+      "aliases": [
+        "CSI 233"
+      ],
+      "title": "Theory of Computation",
+      "credits": 3,
+      "recommendedTrimester": 9,
+      "offeredTrimesters": [
+        9
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "X",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 7,
+      "offeringExamSlot": "T2",
+      "examDay": 7,
+      "examSlot": "T2",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 9",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PMG 4101",
+      "aliases": [
+        "CSE 469"
+      ],
+      "title": "Project Management",
+      "credits": 3,
+      "recommendedTrimester": 9,
+      "offeredTrimesters": [
+        9
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [
+        "CSE 3411"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 3411",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 3,
+      "offeringExamSlot": "T2",
+      "examDay": 3,
+      "examSlot": "T2",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 9",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 3711",
+      "aliases": [
+        "CSE 323"
+      ],
+      "title": "Computer Networks",
+      "credits": 3,
+      "recommendedTrimester": 9,
+      "offeredTrimesters": [
+        9
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [
+        "CSE 2217"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 2217",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 4,
+      "offeringExamSlot": "T3",
+      "examDay": 4,
+      "examSlot": "T3",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 9",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 3712",
+      "aliases": [],
+      "title": "Computer Networks Lab",
+      "credits": 1,
+      "recommendedTrimester": 9,
+      "offeredTrimesters": [
+        9
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "X",
+      "isLab": true,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": false,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": null,
+      "examSlot": null,
+      "examApplicability": "na",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 9",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 4531",
+      "aliases": [],
+      "title": "Computer Security",
+      "credits": 3,
+      "recommendedTrimester": 10,
+      "offeredTrimesters": [
+        10
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [
+        "CSE 3711",
+        "CSE 4509"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 3711, CSE 4509",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 6,
+      "offeringExamSlot": "T3",
+      "examDay": 6,
+      "examSlot": "T3",
+      "examApplicability": "final-only",
+      "discrepancies": [
+        "co-trimester-prereq-cse4509",
+        "final-only-omitted-in-offering-pdf"
+      ],
+      "appearances": [
+        {
+          "group": "Trimester 10",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 4000 A",
+      "aliases": [],
+      "title": "Final Year Design Project - I",
+      "credits": 2,
+      "recommendedTrimester": 10,
+      "offeredTrimesters": [
+        10
+      ],
+      "categories": [
+        "FYDP"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": 85,
+      "prerequisiteRaw": "minimum 85 credits",
+      "isLab": false,
+      "isFydp": true,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": false,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": null,
+      "examSlot": null,
+      "examApplicability": "na",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 10",
+          "category": "FYDP",
+          "major": null,
+          "trimesters": [
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 4509",
+      "aliases": [
+        "CSI 309"
+      ],
+      "title": "Operating Systems",
+      "credits": 3,
+      "recommendedTrimester": 10,
+      "offeredTrimesters": [
+        10
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "X",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 1,
+      "offeringExamSlot": "T1",
+      "examDay": 1,
+      "examSlot": "T1",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 10",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 4510",
+      "aliases": [],
+      "title": "Operating Systems Laboratory",
+      "credits": 1,
+      "recommendedTrimester": 10,
+      "offeredTrimesters": [
+        10
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "X",
+      "isLab": true,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": false,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": null,
+      "examSlot": null,
+      "examApplicability": "na",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 10",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 4000 B",
+      "aliases": [],
+      "title": "Final Year Design Project - II",
+      "credits": 2,
+      "recommendedTrimester": 11,
+      "offeredTrimesters": [
+        11
+      ],
+      "categories": [
+        "FYDP"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [
+        "CSE 4000 A"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 4000 A",
+      "isLab": false,
+      "isFydp": true,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": false,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": null,
+      "examSlot": null,
+      "examApplicability": "na",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 11",
+          "category": "FYDP",
+          "major": null,
+          "trimesters": [
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "code": "EEE 4261",
+      "aliases": [],
+      "title": "Green Computing",
+      "credits": 3,
+      "recommendedTrimester": 11,
+      "offeredTrimesters": [
+        11
+      ],
+      "categories": [
+        "Core"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "X",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 5,
+      "offeringExamSlot": "T1",
+      "examDay": 5,
+      "examSlot": "T1",
+      "examApplicability": "final-only",
+      "discrepancies": [
+        "final-only-omitted-in-offering-pdf"
+      ],
+      "appearances": [
+        {
+          "group": "Trimester 11",
+          "category": "Core",
+          "major": null,
+          "trimesters": [
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 4000 C",
+      "aliases": [],
+      "title": "Final Year Design Project - III",
+      "credits": 2,
+      "recommendedTrimester": 12,
+      "offeredTrimesters": [
+        12
+      ],
+      "categories": [
+        "FYDP"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [
+        "CSE 4000 A",
+        "CSE 4000 B"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 4000 A & CSE 4000 B",
+      "isLab": false,
+      "isFydp": true,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": false,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": null,
+      "examSlot": null,
+      "examApplicability": "na",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Trimester 12",
+          "category": "FYDP",
+          "major": null,
+          "trimesters": [
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GED 1005",
+      "aliases": [],
+      "title": "Engineering",
+      "credits": 3,
+      "recommendedTrimester": 9,
+      "offeredTrimesters": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "categories": [
+        "GED Optional"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "X",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": true,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE",
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 1,
+      "offeringExamSlot": "T1",
+      "examDay": 1,
+      "examSlot": "T1",
+      "examApplicability": "final-only",
+      "discrepancies": [
+        "ged1005-short-title-in-pdf",
+        "final-only-omitted-in-offering-pdf"
+      ],
+      "appearances": [
+        {
+          "group": "General Education Optional",
+          "category": "GED Optional",
+          "major": null,
+          "trimesters": [
+            9,
+            10,
+            11,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ECO 4101",
+      "aliases": [
+        "ECO 213"
+      ],
+      "title": "Economics",
+      "credits": 3,
+      "recommendedTrimester": 9,
+      "offeredTrimesters": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "categories": [
+        "GED Optional"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "X",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE",
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 6,
+      "offeringExamSlot": "T1",
+      "examDay": 6,
+      "examSlot": "T1",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "General Education Optional",
+          "category": "GED Optional",
+          "major": null,
+          "trimesters": [
+            9,
+            10,
+            11,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "code": "IPE 3401",
+      "aliases": [
+        "IPE 401"
+      ],
+      "title": "Industrial and Operational",
+      "credits": 3,
+      "recommendedTrimester": 9,
+      "offeredTrimesters": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "categories": [
+        "GED Optional"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "X",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": true,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE",
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 1,
+      "offeringExamSlot": "T1",
+      "examDay": 1,
+      "examSlot": "T1",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [
+        "truncated-title-in-pdf"
+      ],
+      "appearances": [
+        {
+          "group": "General Education Optional",
+          "category": "GED Optional",
+          "major": null,
+          "trimesters": [
+            9,
+            10,
+            11,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ACT 2111",
+      "aliases": [
+        "ACT 111"
+      ],
+      "title": "Financial and Managerial Accounting",
+      "credits": 3,
+      "recommendedTrimester": 9,
+      "offeredTrimesters": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "categories": [
+        "GED Optional"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "X",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": true,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE",
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 2,
+      "offeringExamSlot": "T3",
+      "examDay": 2,
+      "examSlot": "T3",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "General Education Optional",
+          "category": "GED Optional",
+          "major": null,
+          "trimesters": [
+            9,
+            10,
+            11,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "code": "TEC 2499",
+      "aliases": [],
+      "title": "Technology Entrepreneurship",
+      "credits": 3,
+      "recommendedTrimester": 9,
+      "offeredTrimesters": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "categories": [
+        "GED Optional"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "X",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": true,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE",
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 3,
+      "offeringExamSlot": "T2",
+      "examDay": 3,
+      "examSlot": "T2",
+      "examApplicability": "final-only",
+      "discrepancies": [
+        "final-only-omitted-in-offering-pdf"
+      ],
+      "appearances": [
+        {
+          "group": "General Education Optional",
+          "category": "GED Optional",
+          "major": null,
+          "trimesters": [
+            9,
+            10,
+            11,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 4125",
+      "aliases": [],
+      "title": "Ethical Hacking and Network Defense",
+      "credits": 3,
+      "recommendedTrimester": 10,
+      "offeredTrimesters": [
+        10,
+        11,
+        12
+      ],
+      "categories": [
+        "Elective"
+      ],
+      "majors": [
+        "Network and Cyber Security"
+      ],
+      "prerequisiteCourses": [
+        "CSE 4531"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 4531",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 1,
+      "offeringExamSlot": "T3",
+      "examDay": 1,
+      "examSlot": "T3",
+      "examApplicability": "final-only",
+      "discrepancies": [
+        "final-only-omitted-in-offering-pdf"
+      ],
+      "appearances": [
+        {
+          "group": "Elective",
+          "category": "Elective",
+          "major": "Network and Cyber Security",
+          "trimesters": [
+            10,
+            11,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 4121",
+      "aliases": [],
+      "title": "Security Monitoring",
+      "credits": 3,
+      "recommendedTrimester": 10,
+      "offeredTrimesters": [
+        10,
+        11,
+        12
+      ],
+      "categories": [
+        "Elective"
+      ],
+      "majors": [
+        "Network and Cyber Security"
+      ],
+      "prerequisiteCourses": [
+        "CSE 4531"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 4531",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 2,
+      "offeringExamSlot": "T1",
+      "examDay": 2,
+      "examSlot": "T1",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [
+        "ocr-read-prereq-as-cse4331"
+      ],
+      "appearances": [
+        {
+          "group": "Elective",
+          "category": "Elective",
+          "major": "Network and Cyber Security",
+          "trimesters": [
+            10,
+            11,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 4777",
+      "aliases": [],
+      "title": "Network Security",
+      "credits": 3,
+      "recommendedTrimester": 10,
+      "offeredTrimesters": [
+        10,
+        11,
+        12
+      ],
+      "categories": [
+        "Elective"
+      ],
+      "majors": [
+        "Network and Cyber Security"
+      ],
+      "prerequisiteCourses": [
+        "CSE 4531"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 4531",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 3,
+      "offeringExamSlot": "T3",
+      "examDay": 3,
+      "examSlot": "T3",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Elective",
+          "category": "Elective",
+          "major": "Network and Cyber Security",
+          "trimesters": [
+            10,
+            11,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 4587",
+      "aliases": [],
+      "title": "Cloud Computing",
+      "credits": 3,
+      "recommendedTrimester": 10,
+      "offeredTrimesters": [
+        10,
+        11,
+        12
+      ],
+      "categories": [
+        "Elective"
+      ],
+      "majors": [
+        "Software Engineering with AI"
+      ],
+      "prerequisiteCourses": [
+        "CSE 4509",
+        "CSE 3711"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 4509, CSE 3711",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE",
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 5,
+      "offeringExamSlot": "T3",
+      "examDay": 5,
+      "examSlot": "T3",
+      "examApplicability": "final-only",
+      "discrepancies": [
+        "final-only-omitted-in-offering-pdf"
+      ],
+      "appearances": [
+        {
+          "group": "Elective",
+          "category": "Elective",
+          "major": "Software Engineering with AI",
+          "trimesters": [
+            10,
+            11,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 4451",
+      "aliases": [
+        "CSE 451"
+      ],
+      "title": "Human Computer Interaction",
+      "credits": 3,
+      "recommendedTrimester": 10,
+      "offeredTrimesters": [
+        10,
+        11,
+        12
+      ],
+      "categories": [
+        "Elective"
+      ],
+      "majors": [
+        "Software Engineering with AI"
+      ],
+      "prerequisiteCourses": [],
+      "minCredits": 70,
+      "prerequisiteRaw": "Minimum Completed Credit 70",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 3,
+      "offeringExamSlot": "T1",
+      "examDay": 3,
+      "examSlot": "T1",
+      "examApplicability": "final-only",
+      "discrepancies": [
+        "final-only-omitted-in-offering-pdf"
+      ],
+      "appearances": [
+        {
+          "group": "Elective",
+          "category": "Elective",
+          "major": "Software Engineering with AI",
+          "trimesters": [
+            10,
+            11,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 4435",
+      "aliases": [],
+      "title": "Software Architecture",
+      "credits": 3,
+      "recommendedTrimester": 10,
+      "offeredTrimesters": [
+        10,
+        11,
+        12
+      ],
+      "categories": [
+        "Elective"
+      ],
+      "majors": [
+        "Software Engineering with AI"
+      ],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "X",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 4,
+      "offeringExamSlot": "T2",
+      "examDay": 4,
+      "examSlot": "T2",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Elective",
+          "category": "Elective",
+          "major": "Software Engineering with AI",
+          "trimesters": [
+            10,
+            11,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 4181",
+      "aliases": [
+        "CSE 481"
+      ],
+      "title": "Mobile Application Development",
+      "credits": 3,
+      "recommendedTrimester": 10,
+      "offeredTrimesters": [
+        10,
+        11,
+        12
+      ],
+      "categories": [
+        "Elective"
+      ],
+      "majors": [
+        "Software Engineering with AI"
+      ],
+      "prerequisiteCourses": [
+        "CSE 4165"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 4165",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 6,
+      "offeringExamSlot": "T3",
+      "examDay": 6,
+      "examSlot": "T3",
+      "examApplicability": "final-only",
+      "discrepancies": [
+        "final-only-omitted-in-offering-pdf"
+      ],
+      "appearances": [
+        {
+          "group": "Elective",
+          "category": "Elective",
+          "major": "Software Engineering with AI",
+          "trimesters": [
+            10,
+            11,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 4495",
+      "aliases": [
+        "CSE 495"
+      ],
+      "title": "Software Testing and Quality",
+      "credits": 3,
+      "recommendedTrimester": 10,
+      "offeredTrimesters": [
+        10,
+        11,
+        12
+      ],
+      "categories": [
+        "Elective"
+      ],
+      "majors": [
+        "Software Engineering with AI"
+      ],
+      "prerequisiteCourses": [
+        "CSE 3421"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 3421",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 7,
+      "offeringExamSlot": "T3",
+      "examDay": 7,
+      "examSlot": "T3",
+      "examApplicability": "final-only",
+      "discrepancies": [
+        "truncated-title-in-pdf",
+        "final-only-omitted-in-offering-pdf"
+      ],
+      "appearances": [
+        {
+          "group": "Elective",
+          "category": "Elective",
+          "major": "Software Engineering with AI",
+          "trimesters": [
+            10,
+            11,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 4327",
+      "aliases": [],
+      "title": "VLSI Design",
+      "credits": 3,
+      "recommendedTrimester": 10,
+      "offeredTrimesters": [
+        10,
+        11,
+        12
+      ],
+      "categories": [
+        "Elective"
+      ],
+      "majors": [
+        "Embedded System, Robotics, and AI"
+      ],
+      "prerequisiteCourses": [
+        "CSE 4327"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 4327",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 4,
+      "offeringExamSlot": "T1",
+      "examDay": 4,
+      "examSlot": "T1",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [
+        "self-prerequisite-in-pdf"
+      ],
+      "appearances": [
+        {
+          "group": "Elective",
+          "category": "Elective",
+          "major": "Embedded System, Robotics, and AI",
+          "trimesters": [
+            10,
+            11,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 4379",
+      "aliases": [],
+      "title": "Real-time Embedded Systems",
+      "credits": 3,
+      "recommendedTrimester": 10,
+      "offeredTrimesters": [
+        10,
+        11,
+        12
+      ],
+      "categories": [
+        "Elective"
+      ],
+      "majors": [
+        "Embedded System, Robotics, and AI"
+      ],
+      "prerequisiteCourses": [
+        "CSE 4325"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 4325",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 2,
+      "offeringExamSlot": "T1",
+      "examDay": 2,
+      "examSlot": "T1",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Elective",
+          "category": "Elective",
+          "major": "Embedded System, Robotics, and AI",
+          "trimesters": [
+            10,
+            11,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 4337",
+      "aliases": [],
+      "title": "Robotics",
+      "credits": 3,
+      "recommendedTrimester": 10,
+      "offeredTrimesters": [
+        10,
+        11,
+        12
+      ],
+      "categories": [
+        "Elective"
+      ],
+      "majors": [
+        "Embedded System, Robotics, and AI"
+      ],
+      "prerequisiteCourses": [
+        "CSE 4325"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 4325",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 5,
+      "offeringExamSlot": "T3",
+      "examDay": 5,
+      "examSlot": "T3",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Elective",
+          "category": "Elective",
+          "major": "Embedded System, Robotics, and AI",
+          "trimesters": [
+            10,
+            11,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 4813",
+      "aliases": [],
+      "title": "Deep Learning",
+      "credits": 3,
+      "recommendedTrimester": 10,
+      "offeredTrimesters": [
+        10,
+        11,
+        12
+      ],
+      "categories": [
+        "Elective"
+      ],
+      "majors": [
+        "Embedded System, Robotics, and AI",
+        "AI and Data Science"
+      ],
+      "prerequisiteCourses": [
+        "CSE 4889"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 4889",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": true,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 1,
+      "offeringExamSlot": "T3",
+      "examDay": 1,
+      "examSlot": "T3",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [
+        "alternative-trimester-present-on-exam-template"
+      ],
+      "appearances": [
+        {
+          "group": "Elective",
+          "category": "Elective",
+          "major": "Embedded System, Robotics, and AI",
+          "trimesters": [
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "group": "Elective",
+          "category": "Elective",
+          "major": "AI and Data Science",
+          "trimesters": [
+            10,
+            11,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 4815",
+      "aliases": [],
+      "title": "Generative AI",
+      "credits": 3,
+      "recommendedTrimester": 10,
+      "offeredTrimesters": [
+        10,
+        11,
+        12
+      ],
+      "categories": [
+        "Elective"
+      ],
+      "majors": [
+        "Embedded System, Robotics, and AI",
+        "AI and Data Science"
+      ],
+      "prerequisiteCourses": [
+        "CSE 4889"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 4889",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 7,
+      "offeringExamSlot": "T2",
+      "examDay": 7,
+      "examSlot": "T2",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Elective",
+          "category": "Elective",
+          "major": "Embedded System, Robotics, and AI",
+          "trimesters": [
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "group": "Elective",
+          "category": "Elective",
+          "major": "AI and Data Science",
+          "trimesters": [
+            10,
+            11,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 4817",
+      "aliases": [],
+      "title": "Big Data Analytics",
+      "credits": 3,
+      "recommendedTrimester": 10,
+      "offeredTrimesters": [
+        10,
+        11,
+        12
+      ],
+      "categories": [
+        "Elective"
+      ],
+      "majors": [
+        "AI and Data Science",
+        "Business System Engineering"
+      ],
+      "prerequisiteCourses": [
+        "CSE 4889"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 4889",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 5,
+      "offeringExamSlot": "T3",
+      "examDay": 5,
+      "examSlot": "T3",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Elective",
+          "category": "Elective",
+          "major": "AI and Data Science",
+          "trimesters": [
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "group": "Elective",
+          "category": "Elective",
+          "major": "Business System Engineering",
+          "trimesters": [
+            10,
+            11,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 4883",
+      "aliases": [
+        "CSI 483"
+      ],
+      "title": "Digital Image Processing",
+      "credits": 3,
+      "recommendedTrimester": 10,
+      "offeredTrimesters": [
+        10,
+        11,
+        12
+      ],
+      "categories": [
+        "Elective"
+      ],
+      "majors": [
+        "AI and Data Science"
+      ],
+      "prerequisiteCourses": [
+        "CSE 4889"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 4889",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 4,
+      "offeringExamSlot": "T1",
+      "examDay": 4,
+      "examSlot": "T1",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Elective",
+          "category": "Elective",
+          "major": "AI and Data Science",
+          "trimesters": [
+            10,
+            11,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 4811",
+      "aliases": [],
+      "title": "Natural Language Processing",
+      "credits": 3,
+      "recommendedTrimester": 10,
+      "offeredTrimesters": [
+        10,
+        11,
+        12
+      ],
+      "categories": [
+        "Elective"
+      ],
+      "majors": [
+        "AI and Data Science"
+      ],
+      "prerequisiteCourses": [
+        "CSE 4889"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 4889",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 4,
+      "offeringExamSlot": "T1",
+      "examDay": 4,
+      "examSlot": "T1",
+      "examApplicability": "final-only",
+      "discrepancies": [
+        "final-only-omitted-in-offering-pdf"
+      ],
+      "appearances": [
+        {
+          "group": "Elective",
+          "category": "Elective",
+          "major": "AI and Data Science",
+          "trimesters": [
+            10,
+            11,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 4133",
+      "aliases": [],
+      "title": "Business Intelligence",
+      "credits": 3,
+      "recommendedTrimester": 10,
+      "offeredTrimesters": [
+        10,
+        11,
+        12
+      ],
+      "categories": [
+        "Elective"
+      ],
+      "majors": [
+        "Business System Engineering"
+      ],
+      "prerequisiteCourses": [
+        "CSE 3411"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 3411",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 6,
+      "offeringExamSlot": "T3",
+      "examDay": 6,
+      "examSlot": "T3",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [],
+      "appearances": [
+        {
+          "group": "Elective",
+          "category": "Elective",
+          "major": "Business System Engineering",
+          "trimesters": [
+            10,
+            11,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 4949",
+      "aliases": [],
+      "title": "IT Audit: Concepts and Practice",
+      "credits": 3,
+      "recommendedTrimester": 10,
+      "offeredTrimesters": [
+        10,
+        11,
+        12
+      ],
+      "categories": [
+        "Elective"
+      ],
+      "majors": [
+        "Business System Engineering"
+      ],
+      "prerequisiteCourses": [
+        "CSE 3421"
+      ],
+      "minCredits": null,
+      "prerequisiteRaw": "CSE 3421",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": true,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "complete",
+      "inOfferingPdf": true,
+      "inExamTemplate": true,
+      "offeringExamDay": 3,
+      "offeringExamSlot": "T3",
+      "examDay": 3,
+      "examSlot": "T3",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [
+        "alternative-trimester-present-on-exam-template"
+      ],
+      "appearances": [
+        {
+          "group": "Elective",
+          "category": "Elective",
+          "major": "Business System Engineering",
+          "trimesters": [
+            10,
+            11,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CSE 4511",
+      "aliases": [
+        "CSI 309"
+      ],
+      "title": "CSE 4511 (BSDS Exam Schedule Only)",
+      "credits": null,
+      "recommendedTrimester": null,
+      "offeredTrimesters": [],
+      "categories": [
+        "BSDS Exam Only"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "unavailable",
+      "inOfferingPdf": false,
+      "inExamTemplate": true,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": 1,
+      "examSlot": "T1",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [
+        "bsds-offering-and-prereqs-not-in-source-pdf"
+      ],
+      "appearances": []
+    },
+    {
+      "code": "DS 4491",
+      "aliases": [],
+      "title": "DS 4491 (BSDS Exam Schedule Only)",
+      "credits": null,
+      "recommendedTrimester": null,
+      "offeredTrimesters": [],
+      "categories": [
+        "BSDS Exam Only"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "unavailable",
+      "inOfferingPdf": false,
+      "inExamTemplate": true,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": 1,
+      "examSlot": "T1",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [
+        "bsds-offering-and-prereqs-not-in-source-pdf"
+      ],
+      "appearances": []
+    },
+    {
+      "code": "DS 4217",
+      "aliases": [],
+      "title": "DS 4217 (BSDS Exam Schedule Only)",
+      "credits": null,
+      "recommendedTrimester": null,
+      "offeredTrimesters": [],
+      "categories": [
+        "BSDS Exam Only"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "unavailable",
+      "inOfferingPdf": false,
+      "inExamTemplate": true,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": 1,
+      "examSlot": "T2",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [
+        "bsds-offering-and-prereqs-not-in-source-pdf"
+      ],
+      "appearances": []
+    },
+    {
+      "code": "DS 3885",
+      "aliases": [],
+      "title": "DS 3885 (BSDS Exam Schedule Only)",
+      "credits": null,
+      "recommendedTrimester": null,
+      "offeredTrimesters": [],
+      "categories": [
+        "BSDS Exam Only"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "unavailable",
+      "inOfferingPdf": false,
+      "inExamTemplate": true,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": 1,
+      "examSlot": "T2",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [
+        "bsds-offering-and-prereqs-not-in-source-pdf"
+      ],
+      "appearances": []
+    },
+    {
+      "code": "SOC 2102",
+      "aliases": [
+        "SOC 101"
+      ],
+      "title": "SOC 2102 (BSDS Exam Schedule Only)",
+      "credits": null,
+      "recommendedTrimester": null,
+      "offeredTrimesters": [],
+      "categories": [
+        "BSDS Exam Only"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "unavailable",
+      "inOfferingPdf": false,
+      "inExamTemplate": true,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": 1,
+      "examSlot": "T3",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [
+        "bsds-offering-and-prereqs-not-in-source-pdf"
+      ],
+      "appearances": []
+    },
+    {
+      "code": "MATH 2107",
+      "aliases": [],
+      "title": "MATH 2107 (BSDS Exam Schedule Only)",
+      "credits": null,
+      "recommendedTrimester": null,
+      "offeredTrimesters": [],
+      "categories": [
+        "BSDS Exam Only"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "unavailable",
+      "inOfferingPdf": false,
+      "inExamTemplate": true,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": 1,
+      "examSlot": "T3",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [
+        "bsds-offering-and-prereqs-not-in-source-pdf"
+      ],
+      "appearances": []
+    },
+    {
+      "code": "DS 4889",
+      "aliases": [],
+      "title": "DS 4889 (BSDS Exam Schedule Only)",
+      "credits": null,
+      "recommendedTrimester": null,
+      "offeredTrimesters": [],
+      "categories": [
+        "BSDS Exam Only"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "unavailable",
+      "inOfferingPdf": false,
+      "inExamTemplate": true,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": 1,
+      "examSlot": "T3",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [
+        "bsds-offering-and-prereqs-not-in-source-pdf"
+      ],
+      "appearances": []
+    },
+    {
+      "code": "DS 4211",
+      "aliases": [],
+      "title": "DS 4211 (BSDS Exam Schedule Only)",
+      "credits": null,
+      "recommendedTrimester": null,
+      "offeredTrimesters": [],
+      "categories": [
+        "BSDS Exam Only"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "unavailable",
+      "inOfferingPdf": false,
+      "inExamTemplate": true,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": 1,
+      "examSlot": "T3",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [
+        "bsds-offering-and-prereqs-not-in-source-pdf"
+      ],
+      "appearances": []
+    },
+    {
+      "code": "DS 4123",
+      "aliases": [],
+      "title": "DS 4123 (BSDS Exam Schedule Only)",
+      "credits": null,
+      "recommendedTrimester": null,
+      "offeredTrimesters": [],
+      "categories": [
+        "BSDS Exam Only"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "unavailable",
+      "inOfferingPdf": false,
+      "inExamTemplate": true,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": 3,
+      "examSlot": "T1",
+      "examApplicability": "final-only",
+      "discrepancies": [
+        "bsds-offering-and-prereqs-not-in-source-pdf"
+      ],
+      "appearances": []
+    },
+    {
+      "code": "DS 4119",
+      "aliases": [],
+      "title": "DS 4119 (BSDS Exam Schedule Only)",
+      "credits": null,
+      "recommendedTrimester": null,
+      "offeredTrimesters": [],
+      "categories": [
+        "BSDS Exam Only"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "unavailable",
+      "inOfferingPdf": false,
+      "inExamTemplate": true,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": 3,
+      "examSlot": "T3",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [
+        "bsds-offering-and-prereqs-not-in-source-pdf"
+      ],
+      "appearances": []
+    },
+    {
+      "code": "BIO 3107",
+      "aliases": [],
+      "title": "BIO 3107 (BSDS Exam Schedule Only)",
+      "credits": null,
+      "recommendedTrimester": null,
+      "offeredTrimesters": [],
+      "categories": [
+        "BSDS Exam Only"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "unavailable",
+      "inOfferingPdf": false,
+      "inExamTemplate": true,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": 3,
+      "examSlot": "T3",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [
+        "bsds-offering-and-prereqs-not-in-source-pdf"
+      ],
+      "appearances": []
+    },
+    {
+      "code": "DS 4213",
+      "aliases": [],
+      "title": "DS 4213 (BSDS Exam Schedule Only)",
+      "credits": null,
+      "recommendedTrimester": null,
+      "offeredTrimesters": [],
+      "categories": [
+        "BSDS Exam Only"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "unavailable",
+      "inOfferingPdf": false,
+      "inExamTemplate": true,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": 4,
+      "examSlot": "T1",
+      "examApplicability": "final-only",
+      "discrepancies": [
+        "bsds-offering-and-prereqs-not-in-source-pdf"
+      ],
+      "appearances": []
+    },
+    {
+      "code": "DS 1501",
+      "aliases": [],
+      "title": "DS 1501 (BSDS Exam Schedule Only)",
+      "credits": null,
+      "recommendedTrimester": null,
+      "offeredTrimesters": [],
+      "categories": [
+        "BSDS Exam Only"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "unavailable",
+      "inOfferingPdf": false,
+      "inExamTemplate": true,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": 4,
+      "examSlot": "T2",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [
+        "bsds-offering-and-prereqs-not-in-source-pdf"
+      ],
+      "appearances": []
+    },
+    {
+      "code": "DS 2251",
+      "aliases": [],
+      "title": "DS 2251 (BSDS Exam Schedule Only)",
+      "credits": null,
+      "recommendedTrimester": null,
+      "offeredTrimesters": [],
+      "categories": [
+        "BSDS Exam Only"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "unavailable",
+      "inOfferingPdf": false,
+      "inExamTemplate": true,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": 4,
+      "examSlot": "T2",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [
+        "bsds-offering-and-prereqs-not-in-source-pdf"
+      ],
+      "appearances": []
+    },
+    {
+      "code": "CSE 4523",
+      "aliases": [],
+      "title": "BSCSE Course (Exam Template Only)",
+      "credits": null,
+      "recommendedTrimester": null,
+      "offeredTrimesters": [],
+      "categories": [
+        "Template Only"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "unavailable",
+      "inOfferingPdf": false,
+      "inExamTemplate": true,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": 4,
+      "examSlot": "T3",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [
+        "in-exam-template-not-in-bscse-offering-pdf"
+      ],
+      "appearances": []
+    },
+    {
+      "code": "DS 4523",
+      "aliases": [],
+      "title": "DS 4523 (BSDS Exam Schedule Only)",
+      "credits": null,
+      "recommendedTrimester": null,
+      "offeredTrimesters": [],
+      "categories": [
+        "BSDS Exam Only"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "unavailable",
+      "inOfferingPdf": false,
+      "inExamTemplate": true,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": 4,
+      "examSlot": "T3",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [
+        "bsds-offering-and-prereqs-not-in-source-pdf"
+      ],
+      "appearances": []
+    },
+    {
+      "code": "DS 3101",
+      "aliases": [],
+      "title": "DS 3101 (BSDS Exam Schedule Only)",
+      "credits": null,
+      "recommendedTrimester": null,
+      "offeredTrimesters": [],
+      "categories": [
+        "BSDS Exam Only"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "unavailable",
+      "inOfferingPdf": false,
+      "inExamTemplate": true,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": 4,
+      "examSlot": "T3",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [
+        "bsds-offering-and-prereqs-not-in-source-pdf"
+      ],
+      "appearances": []
+    },
+    {
+      "code": "MATH 1153",
+      "aliases": [],
+      "title": "MATH 1153 (BSDS Exam Schedule Only)",
+      "credits": null,
+      "recommendedTrimester": null,
+      "offeredTrimesters": [],
+      "categories": [
+        "BSDS Exam Only"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "unavailable",
+      "inOfferingPdf": false,
+      "inExamTemplate": true,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": 5,
+      "examSlot": "T1",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [
+        "bsds-offering-and-prereqs-not-in-source-pdf"
+      ],
+      "appearances": []
+    },
+    {
+      "code": "DS 1101",
+      "aliases": [],
+      "title": "DS 1101 (BSDS Exam Schedule Only)",
+      "credits": null,
+      "recommendedTrimester": null,
+      "offeredTrimesters": [],
+      "categories": [
+        "BSDS Exam Only"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "unavailable",
+      "inOfferingPdf": false,
+      "inExamTemplate": true,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": 5,
+      "examSlot": "T2",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [
+        "bsds-offering-and-prereqs-not-in-source-pdf"
+      ],
+      "appearances": []
+    },
+    {
+      "code": "DS 4817",
+      "aliases": [],
+      "title": "DS 4817 (BSDS Exam Schedule Only)",
+      "credits": null,
+      "recommendedTrimester": null,
+      "offeredTrimesters": [],
+      "categories": [
+        "BSDS Exam Only"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "unavailable",
+      "inOfferingPdf": false,
+      "inExamTemplate": true,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": 5,
+      "examSlot": "T3",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [
+        "bsds-offering-and-prereqs-not-in-source-pdf"
+      ],
+      "appearances": []
+    },
+    {
+      "code": "BDS 1201",
+      "aliases": [
+        "BDS 1202"
+      ],
+      "title": "Bangladesh Studies (Exam Template Only)",
+      "credits": null,
+      "recommendedTrimester": null,
+      "offeredTrimesters": [],
+      "categories": [
+        "Template Only"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE",
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "unavailable",
+      "inOfferingPdf": false,
+      "inExamTemplate": true,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": 6,
+      "examSlot": "T1",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [
+        "in-exam-template-not-in-bscse-offering-pdf"
+      ],
+      "appearances": []
+    },
+    {
+      "code": "DS 3521",
+      "aliases": [],
+      "title": "DS 3521 (BSDS Exam Schedule Only)",
+      "credits": null,
+      "recommendedTrimester": null,
+      "offeredTrimesters": [],
+      "categories": [
+        "BSDS Exam Only"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "unavailable",
+      "inOfferingPdf": false,
+      "inExamTemplate": true,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": 6,
+      "examSlot": "T1",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [
+        "bsds-offering-and-prereqs-not-in-source-pdf"
+      ],
+      "appearances": []
+    },
+    {
+      "code": "DS 1115",
+      "aliases": [],
+      "title": "DS 1115 (BSDS Exam Schedule Only)",
+      "credits": null,
+      "recommendedTrimester": null,
+      "offeredTrimesters": [],
+      "categories": [
+        "BSDS Exam Only"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "unavailable",
+      "inOfferingPdf": false,
+      "inExamTemplate": true,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": 6,
+      "examSlot": "T2",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [
+        "bsds-offering-and-prereqs-not-in-source-pdf"
+      ],
+      "appearances": []
+    },
+    {
+      "code": "DS 4825",
+      "aliases": [],
+      "title": "DS 4825 (BSDS Exam Schedule Only)",
+      "credits": null,
+      "recommendedTrimester": null,
+      "offeredTrimesters": [],
+      "categories": [
+        "BSDS Exam Only"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "unavailable",
+      "inOfferingPdf": false,
+      "inExamTemplate": true,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": 6,
+      "examSlot": "T2",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [
+        "bsds-offering-and-prereqs-not-in-source-pdf"
+      ],
+      "appearances": []
+    },
+    {
+      "code": "DS 3120",
+      "aliases": [],
+      "title": "DS 3120 (BSDS Exam Schedule Only)",
+      "credits": null,
+      "recommendedTrimester": null,
+      "offeredTrimesters": [],
+      "categories": [
+        "BSDS Exam Only"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "unavailable",
+      "inOfferingPdf": false,
+      "inExamTemplate": true,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": 6,
+      "examSlot": "T3",
+      "examApplicability": "final-only",
+      "discrepancies": [
+        "bsds-offering-and-prereqs-not-in-source-pdf"
+      ],
+      "appearances": []
+    },
+    {
+      "code": "DS 4891",
+      "aliases": [],
+      "title": "DS 4891 (BSDS Exam Schedule Only)",
+      "credits": null,
+      "recommendedTrimester": null,
+      "offeredTrimesters": [],
+      "categories": [
+        "BSDS Exam Only"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "unavailable",
+      "inOfferingPdf": false,
+      "inExamTemplate": true,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": 7,
+      "examSlot": "T1",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [
+        "bsds-offering-and-prereqs-not-in-source-pdf"
+      ],
+      "appearances": []
+    },
+    {
+      "code": "DS 4115",
+      "aliases": [],
+      "title": "DS 4115 (BSDS Exam Schedule Only)",
+      "credits": null,
+      "recommendedTrimester": null,
+      "offeredTrimesters": [],
+      "categories": [
+        "BSDS Exam Only"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "unavailable",
+      "inOfferingPdf": false,
+      "inExamTemplate": true,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": 7,
+      "examSlot": "T1",
+      "examApplicability": "final-only",
+      "discrepancies": [
+        "bsds-offering-and-prereqs-not-in-source-pdf"
+      ],
+      "appearances": []
+    },
+    {
+      "code": "DS 4229",
+      "aliases": [],
+      "title": "DS 4229 (BSDS Exam Schedule Only)",
+      "credits": null,
+      "recommendedTrimester": null,
+      "offeredTrimesters": [],
+      "categories": [
+        "BSDS Exam Only"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "unavailable",
+      "inOfferingPdf": false,
+      "inExamTemplate": true,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": 7,
+      "examSlot": "T2",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [
+        "bsds-offering-and-prereqs-not-in-source-pdf"
+      ],
+      "appearances": []
+    },
+    {
+      "code": "CSE 4399",
+      "aliases": [],
+      "title": "Special Topic / Elective (Exam Template Only)",
+      "credits": null,
+      "recommendedTrimester": null,
+      "offeredTrimesters": [],
+      "categories": [
+        "Template Only"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSCSE"
+      ],
+      "prerequisiteCoverage": "unavailable",
+      "inOfferingPdf": false,
+      "inExamTemplate": true,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": 7,
+      "examSlot": "T2",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [
+        "in-exam-template-not-in-bscse-offering-pdf"
+      ],
+      "appearances": []
+    },
+    {
+      "code": "DS 3881",
+      "aliases": [],
+      "title": "DS 3881 (BSDS Exam Schedule Only)",
+      "credits": null,
+      "recommendedTrimester": null,
+      "offeredTrimesters": [],
+      "categories": [
+        "BSDS Exam Only"
+      ],
+      "majors": [],
+      "prerequisiteCourses": [],
+      "minCredits": null,
+      "prerequisiteRaw": "",
+      "isLab": false,
+      "isFydp": false,
+      "isRecommendedGed": false,
+      "alternativeTrimester": false,
+      "programs": [
+        "BSDS"
+      ],
+      "prerequisiteCoverage": "unavailable",
+      "inOfferingPdf": false,
+      "inExamTemplate": true,
+      "offeringExamDay": null,
+      "offeringExamSlot": null,
+      "examDay": 7,
+      "examSlot": "T3",
+      "examApplicability": "mid-and-final",
+      "discrepancies": [
+        "bsds-offering-and-prereqs-not-in-source-pdf"
+      ],
+      "appearances": []
+    }
+  ]
+}

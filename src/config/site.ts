@@ -31,6 +31,7 @@ export interface SiteConfig {
     courseDirectory: string;
     facultyDirectory: string;
     exams: string;
+    preAdvising: string;
     userGuide: string;
     githubRepo: string;
   };
@@ -70,6 +71,7 @@ export const siteConfig: SiteConfig = {
     courseDirectory: '/faculty',
     facultyDirectory: '/faculty-directory',
     exams: '/exams',
+    preAdvising: '/pre-advising',
     userGuide: 'https://github.com/akibmehedi666/uiu-routine-builder#readme',
     githubRepo: 'https://github.com/akibmehedi666/uiu-routine-builder',
   },

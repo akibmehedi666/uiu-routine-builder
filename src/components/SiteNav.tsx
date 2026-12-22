@@ -92,10 +92,10 @@ export function SiteNav() {
           </div>
 
           {/* Center Cell: Exactly Centered Nav Links (Never shifts across pages) */}
-          {/* Nav order: Home, Builder, Course Directory, Faculty Directory, Exams */}
+          {/* Nav order: Home, Builder, Course Directory, Faculty Directory, Exams, Pre-Advising */}
           <nav
             aria-label="Primary Navigation"
-            className="justify-self-center flex items-center gap-2.5 lg:gap-5 xl:gap-7 text-sm font-medium whitespace-nowrap"
+            className="justify-self-center flex items-center gap-2 lg:gap-4 xl:gap-6 text-[13px] lg:text-sm font-medium whitespace-nowrap"
           >
             {NAV_ITEMS.map((item) => {
               const isActive = activeRoute === item.route;

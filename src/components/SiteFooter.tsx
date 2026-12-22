@@ -156,6 +156,14 @@ export function SiteFooter({ className = '', onOpenSavedRoutines }: SiteFooterPr
               <span>Exam Schedule</span>
             </Link>
             <span className="text-text-muted/60" aria-hidden="true">•</span>
+            <Link
+              href={siteConfig.links.preAdvising}
+              className="hover:text-orange-600 transition-colors inline-flex items-center gap-1"
+            >
+              <Calendar className="w-3 h-3 text-orange-500" />
+              <span>Pre-Advising</span>
+            </Link>
+            <span className="text-text-muted/60" aria-hidden="true">•</span>
             <a
               href={siteConfig.links.userGuide}
               target="_blank"
